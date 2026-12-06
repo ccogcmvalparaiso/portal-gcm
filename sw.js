@@ -1,8 +1,9 @@
-const CACHE_NAME = 'gcm-valparaiso-portal-v1';
+const CACHE_NAME = 'gcm-valparaiso-portal-v2';
 const ARQUIVOS = [
   './',
   './index.html',
   './styles.css',
+  './intranet-bridge.js',
   './app.js',
   './manifest.json',
   './logo.png',

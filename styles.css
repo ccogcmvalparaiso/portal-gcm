@@ -1,6 +1,7 @@
 /* ==========================================================================
-   PORTAL OFICIAL — GUARDA CIVIL MUNICIPAL DE VALPARAÍSO DE GOIÁS
-   Padrão Visual Institucional (Prefeitura) + Tela de Login Intranet (Branco)
+   PORTAL OFICIAL — GUARDA CIVIL MUNICIPAL DE VALPARAISO DE GOIAS (v2.0)
+   Padrao Visual Institucional (Prefeitura) + Barra Lateral Retratil
+   + Tela de Login Intranet (Branco Padrao Escala)
    ========================================================================== */
 
 :root {
@@ -15,14 +16,12 @@
   --pref-borda: #dde3ea;
   --pref-texto: #1e293b;
   --pref-texto-sec: #526071;
-  --pref-alerta: #d97706;
-  --pref-perigo: #dc2626;
-  --pref-azul-info: #1d4ed8;
+  --pref-perigo: #b91c1c;
   --sombra-sm: 0 1px 3px rgba(15, 38, 52, 0.08);
   --sombra-md: 0 6px 18px rgba(15, 38, 52, 0.10);
-  --sombra-lg: 0 14px 32px rgba(15, 38, 52, 0.16);
+  --sombra-lg: 0 14px 32px rgba(15, 38, 52, 0.18);
   --radius: 10px;
-  --sidebar-w: 62px;
+  --sidebar-w: 256px;
   --topbar-h: 64px;
 }
 
@@ -36,14 +35,9 @@ html, body {
   font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--pref-bg);
   color: var(--pref-texto);
-  line-height: 1.5;
+  line-height: 1.55;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-a {
-  color: var(--pref-verde);
-  text-decoration: none;
 }
 
 button {
@@ -52,14 +46,23 @@ button {
 }
 
 /* ==========================================================================
-   LAYOUT PRINCIPAL (PORTAL PÚBLICO)
+   BARRA LATERAL RETRATIL (SOME AO CLICAR NO MENU, NOS ITENS OU FORA)
    ========================================================================== */
-.portal-shell {
-  display: flex;
-  min-height: 100vh;
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 38, 52, 0.42);
+  z-index: 940;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
 }
 
-/* Barra lateral fixa escura (padrão portal transparência) */
+.sidebar-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -69,47 +72,100 @@ button {
   background: var(--pref-sidebar);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  z-index: 900;
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  z-index: 950;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--sombra-lg);
+  transform: translateX(-100%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sidebar-menu-btn {
-  width: 100%;
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
   height: var(--topbar-h);
   background: var(--pref-verde);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.sidebar-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.sidebar-header-title img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.sidebar-close-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.14);
   border: none;
-  color: #fff;
+  border-radius: 6px;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
+  transition: background 0.18s;
 }
 
-.sidebar-menu-btn:hover {
-  background: var(--pref-verde-escuro);
+.sidebar-close-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  padding-top: 8px;
+  padding: 12px 10px;
   gap: 4px;
   flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #7c96aa;
+  padding: 10px 12px 4px;
 }
 
 .sidebar-item {
-  position: relative;
   width: 100%;
-  height: 48px;
+  min-height: 44px;
+  padding: 0 12px;
   background: transparent;
   border: none;
-  color: #b8cad6;
+  border-radius: 7px;
+  color: #cddae4;
   display: flex;
   align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.16s;
+}
+
+.sidebar-item svg {
+  flex-shrink: 0;
 }
 
 .sidebar-item:hover,
@@ -118,66 +174,38 @@ button {
   color: #ffffff;
 }
 
-.sidebar-item.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 4px;
-  background: var(--pref-verde-claro);
-  border-radius: 0 4px 4px 0;
-}
-
-.sidebar-item .tooltip {
-  position: absolute;
-  left: calc(var(--sidebar-w) + 8px);
-  background: #0b1b26;
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 12px;
+.sidebar-item.active {
+  border-left: 3px solid var(--pref-verde-claro);
   font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-4px);
-  transition: all 0.15s;
-  box-shadow: var(--sombra-md);
-  z-index: 1200;
-}
-
-.sidebar-item:hover .tooltip {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .sidebar-footer {
-  padding: 10px 0 14px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  padding: 12px 10px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Área principal à direita da sidebar */
+/* ==========================================================================
+   AREA PRINCIPAL (100% DA TELA QUANDO A BARRA LATERAL ESTA RECOLHIDA)
+   ========================================================================== */
+.portal-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .main-wrapper {
-  margin-left: var(--sidebar-w);
   flex: 1;
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-width: 0;
 }
 
-/* Faixa verde superior fina (padrão institucional) */
 .top-accent-bar {
   height: 4px;
   background: linear-gradient(90deg, var(--pref-verde-escuro), var(--pref-verde-claro), #34c77b);
 }
 
-/* Topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -200,6 +228,24 @@ button {
   gap: 14px;
   flex: 1;
   min-width: 260px;
+}
+
+.topbar-menu-btn {
+  width: 40px;
+  height: 40px;
+  background: var(--pref-verde);
+  border: none;
+  border-radius: 7px;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.18s;
+}
+
+.topbar-menu-btn:hover {
+  background: var(--pref-verde-escuro);
 }
 
 .brand-mini {
@@ -233,7 +279,7 @@ button {
   font-weight: 500;
 }
 
-/* Caixa de busca */
+/* Busca no portal */
 .search-box {
   position: relative;
   flex: 1;
@@ -273,7 +319,7 @@ button {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: #fff;
+  background: #ffffff;
   border: 1px solid var(--pref-borda);
   border-radius: 8px;
   box-shadow: var(--sombra-lg);
@@ -310,11 +356,11 @@ button {
   color: var(--pref-texto-sec);
 }
 
-/* Botões da topbar */
+/* Botoes */
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
@@ -324,12 +370,12 @@ button {
   justify-content: center;
   gap: 7px;
   height: 38px;
-  padding: 0 15px;
+  padding: 0 14px;
   border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
   border: 1px solid transparent;
-  transition: all 0.2s;
+  transition: all 0.18s;
   white-space: nowrap;
 }
 
@@ -384,12 +430,12 @@ button {
 }
 
 /* ==========================================================================
-   MEGA-MENU OVERLAY (IGUAL AO PRINT DE REFERÊNCIA)
+   MEGA-MENU OVERLAY (INDICE GERAL DE TRANSPARENCIA)
    ========================================================================== */
 .megamenu-overlay {
   position: fixed;
   top: calc(var(--topbar-h) + 4px);
-  left: var(--sidebar-w);
+  left: 0;
   right: 0;
   bottom: 0;
   background: rgba(15, 38, 52, 0.45);
@@ -436,6 +482,7 @@ button {
   grid-template-columns: repeat(4, minmax(190px, 1fr));
   gap: 28px 34px;
   max-width: 1320px;
+  margin: 0 auto;
 }
 
 .megamenu-col {
@@ -445,9 +492,9 @@ button {
 }
 
 .megamenu-group h3 {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
-  color: var(--pref-verde-claro);
+  color: var(--pref-verde);
   margin-bottom: 10px;
   letter-spacing: -0.2px;
 }
@@ -476,7 +523,7 @@ button {
 }
 
 /* ==========================================================================
-   CONTEÚDO PRINCIPAL
+   CONTEUDO PRINCIPAL
    ========================================================================== */
 .content-area {
   flex: 1;
@@ -516,18 +563,6 @@ button {
   overflow: hidden;
 }
 
-.hero-banner::after {
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -60px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-}
-
 .hero-left {
   display: flex;
   align-items: center;
@@ -562,7 +597,7 @@ button {
 }
 
 .hero-left h1 {
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 8px;
@@ -588,7 +623,6 @@ button {
   min-width: 220px;
   text-align: center;
   z-index: 1;
-  backdrop-filter: blur(4px);
 }
 
 .hero-emergency span {
@@ -614,7 +648,7 @@ button {
   color: #dbe7f0;
 }
 
-/* Grids e Cards */
+/* Secoes e Cards */
 .section-header {
   display: flex;
   align-items: center;
@@ -625,7 +659,7 @@ button {
 }
 
 .section-title {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--pref-sidebar);
   display: flex;
@@ -668,9 +702,9 @@ button {
 }
 
 .service-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
   background: var(--pref-verde-suave);
   color: var(--pref-verde);
   display: flex;
@@ -679,7 +713,7 @@ button {
 }
 
 .service-card h3 {
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--pref-sidebar);
 }
 
@@ -693,17 +727,20 @@ button {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--pref-verde);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
-/* Painel institucional (Missão/Visão/Valores) */
 .info-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
+}
+
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
 }
 
 .panel-box {
@@ -732,7 +769,28 @@ button {
   gap: 6px;
 }
 
-/* Breadcrumb e Cabeçalho de Página Interna */
+/* Barra discreta de Governanca Intranet por Setor */
+.sector-governance-bar {
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--pref-borda);
+  border-left: 4px solid var(--pref-sidebar);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--pref-texto-sec);
+}
+
+.sector-governance-bar strong {
+  color: var(--pref-sidebar);
+}
+
+/* Cabecalho de Pagina Interna */
 .page-header-box {
   background: #ffffff;
   border: 1px solid var(--pref-borda);
@@ -765,8 +823,48 @@ button {
   margin-top: 4px;
 }
 
+/* Sub-abas internas (Planejamento e Prestacao de Contas) */
+.subtabs-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--pref-borda);
+  padding-bottom: 10px;
+}
+
+.subtab-btn {
+  padding: 9px 16px;
+  background: #ffffff;
+  border: 1px solid var(--pref-borda);
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pref-texto-sec);
+  transition: all 0.16s;
+}
+
+.subtab-btn:hover {
+  border-color: var(--pref-verde);
+  color: var(--pref-verde);
+}
+
+.subtab-btn.active {
+  background: var(--pref-verde);
+  border-color: var(--pref-verde);
+  color: #ffffff;
+}
+
+.subtab-panel {
+  display: none;
+}
+
+.subtab-panel.active {
+  display: block;
+}
+
 /* ==========================================================================
-   OUVIDORIA INTERATIVA
+   OUVIDORIA INTERATIVA (SEM EMOJIS — ICONES SVG INSTITUCIONAIS)
    ========================================================================== */
 .ouvidoria-types {
   display: grid;
@@ -783,26 +881,35 @@ button {
   text-align: center;
   cursor: pointer;
   transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-.ouv-type-card:hover {
-  border-color: var(--pref-verde-claro);
-  background: var(--pref-verde-suave);
-}
-
+.ouv-type-card:hover,
 .ouv-type-card.selected {
   border-color: var(--pref-verde);
   background: var(--pref-verde-suave);
-  box-shadow: var(--sombra-sm);
 }
 
-.ouv-type-card .ouv-emoji {
-  font-size: 26px;
-  margin-bottom: 6px;
+.ouv-type-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--pref-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ouv-type-card.selected .ouv-type-icon {
+  background: var(--pref-verde);
+  color: #ffffff;
 }
 
 .ouv-type-card strong {
-  display: block;
   font-size: 14.5px;
   color: var(--pref-sidebar);
 }
@@ -891,13 +998,14 @@ button {
   margin: 6px 0;
 }
 
-/* Tabelas de Transparência */
+/* Tabelas */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
   background: #ffffff;
   border: 1px solid var(--pref-borda);
   border-radius: var(--radius);
+  margin-bottom: 18px;
 }
 
 .data-table {
@@ -919,6 +1027,7 @@ button {
   padding: 12px 14px;
   border-bottom: 1px solid #eef2f6;
   color: var(--pref-texto);
+  vertical-align: top;
 }
 
 .data-table tr:last-child td {
@@ -937,7 +1046,77 @@ button {
 .badge-amarelo { background: #fef3c7; color: #92400e; }
 .badge-cinza { background: #e2e8f0; color: #334155; }
 
-/* Rodapé */
+/* Plano Estrategico */
+.plan-doc-header {
+  background: #ffffff;
+  border: 1px solid var(--pref-borda);
+  border-top: 4px solid var(--pref-sidebar);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.plan-doc-header h3 {
+  font-size: 19px;
+  color: var(--pref-sidebar);
+  margin-bottom: 6px;
+}
+
+.plan-doc-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--pref-texto-sec);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f6;
+}
+
+.cycle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+  margin-bottom: 20px;
+}
+
+.cycle-card {
+  background: #ffffff;
+  border: 1px solid var(--pref-borda);
+  border-top: 4px solid var(--pref-verde);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.cycle-card span {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pref-verde-escuro);
+  background: var(--pref-verde-suave);
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.cycle-card h4 {
+  font-size: 15px;
+  color: var(--pref-sidebar);
+  margin-bottom: 6px;
+}
+
+.cycle-card ul {
+  padding-left: 16px;
+  font-size: 13px;
+  color: var(--pref-texto-sec);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Rodape */
 .site-footer {
   background: var(--pref-sidebar);
   color: #cbd5e1;
@@ -966,7 +1145,7 @@ button {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  background: #fff;
+  background: #ffffff;
   padding: 3px;
   border-radius: 8px;
 }
@@ -986,7 +1165,6 @@ button {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-  font-size: 12.5px;
 }
 
 .footer-links button {
@@ -1002,7 +1180,7 @@ button {
 }
 
 /* ==========================================================================
-   TELA DE LOGIN DO SERVIDOR / INTRANET (TEMA BRANCO PADRÃO ESCALA)
+   TELA DE LOGIN DA INTRANET (TEMA BRANCO — PADRAO ESCALA GCM)
    ========================================================================== */
 .intranet-screen {
   position: fixed;
@@ -1062,22 +1240,22 @@ button {
 
 .intranet-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-  padding: 34px 30px;
+  padding: 32px 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 }
 
 .intranet-logo-wrap {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .intranet-logo-wrap img {
-  width: 82px;
-  height: 82px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
   margin-bottom: 10px;
 }
@@ -1097,7 +1275,7 @@ button {
 .intranet-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .intranet-form label {
@@ -1108,19 +1286,21 @@ button {
   display: block;
 }
 
-.intranet-form input {
+.intranet-form input,
+.intranet-form select {
   width: 100%;
   height: 42px;
   padding: 0 12px;
   border: 1.5px solid #d1d5db;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   color: #111111;
   background: #ffffff;
   outline: none;
 }
 
-.intranet-form input:focus {
+.intranet-form input:focus,
+.intranet-form select:focus {
   border-color: #111111;
 }
 
@@ -1141,57 +1321,55 @@ button {
   background: #2b2b2b;
 }
 
-.intranet-notice {
-  margin-top: 18px;
-  padding: 14px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  font-size: 12.5px;
-  color: #374151;
-}
-
-.intranet-notice strong {
-  display: block;
-  color: #111111;
-  margin-bottom: 6px;
-}
-
-.intranet-modules-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.module-pill {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  color: #111111;
-}
-
 .intranet-feedback {
   display: none;
-  margin-top: 12px;
-  padding: 11px 13px;
+  margin-top: 14px;
+  padding: 12px 14px;
   border-radius: 8px;
   font-size: 12.5px;
-  background: #fefce8;
-  border: 1px solid #fde047;
-  color: #713f12;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
 }
 
 .intranet-feedback.show {
   display: block;
 }
 
-/* ==========================================================================
-   MODAIS (RECLAMAR ERRO / COMPROVANTE)
-   ========================================================================== */
+.intranet-rbac-box {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.intranet-rbac-box strong {
+  display: block;
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.intranet-rbac-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 10px;
+  margin-top: 6px;
+}
+
+.intranet-rbac-list li {
+  padding: 4px 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: #111111;
+}
+
+/* Modais */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1259,52 +1437,21 @@ button {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   RESPONSIVO (CELULAR / TABLET)
-   ========================================================================== */
+/* Responsivo */
 @media (max-width: 1024px) {
-  .megamenu-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .info-grid-3 {
-    grid-template-columns: 1fr;
-  }
-  .ouv-layout {
-    grid-template-columns: 1fr;
-  }
+  .megamenu-grid { grid-template-columns: repeat(2, 1fr); }
+  .info-grid-3, .cycle-grid { grid-template-columns: 1fr; }
+  .info-grid-2, .ouv-layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
-  :root {
-    --sidebar-w: 52px;
-  }
-  .topbar {
-    padding: 10px 14px;
-  }
-  .content-area {
-    padding: 18px 14px 36px;
-  }
-  .hero-banner {
-    flex-direction: column;
-    text-align: center;
-    padding: 24px 18px;
-  }
-  .hero-left {
-    flex-direction: column;
-  }
-  .hero-cta {
-    justify-content: center;
-  }
-  .megamenu-panel {
-    padding: 22px 18px;
-  }
-  .megamenu-grid {
-    grid-template-columns: 1fr;
-  }
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-  .brand-mini-text span {
-    display: none;
-  }
+  .topbar { padding: 10px 14px; }
+  .content-area { padding: 18px 14px 36px; }
+  .hero-banner { flex-direction: column; text-align: center; padding: 24px 18px; }
+  .hero-left { flex-direction: column; }
+  .hero-cta { justify-content: center; }
+  .megamenu-panel { padding: 22px 18px; }
+  .megamenu-grid { grid-template-columns: 1fr; }
+  .form-grid, .intranet-rbac-list { grid-template-columns: 1fr; }
+  .brand-mini-text span { display: none; }
 }
