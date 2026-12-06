@@ -1,11 +1,24 @@
 /* ==========================================================================
-   PORTAL OFICIAL — GCM VALPARAÍSO DE GOIÁS (v3.0)
-   Carrossel (5 Últimas Notícias), Aba Notícias, Ouvidoria (Anexos + PDF),
-   Acessibilidade, Barra Lateral Retrátil e Login Limpo (Matrícula e Senha)
+   PORTAL OFICIAL — GCM VALPARAÍSO DE GOIÁS (v6.0)
+   Abertura Direta (Sem Tela de Carregamento), Carrossel + 4 Mini-Notícias,
+   Ouvidoria com Anexos, Comprovante PDF e Linha do Tempo de Tramitação
    ========================================================================== */
 
 (function () {
   'use strict';
+
+  // Remove qualquer Service Worker ou cache antigo de versões anteriores
+  // para garantir abertura imediata sem tela azul de carregamento
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((regs) => {
+      regs.forEach((r) => r.unregister().catch(() => {}));
+    }).catch(() => {});
+  }
+  if ('caches' in window) {
+    caches.keys().then((ks) => {
+      ks.forEach((k) => caches.delete(k).catch(() => {}));
+    }).catch(() => {});
+  }
 
   const Bridge = window.GCMIntranetBridge;
   let cmsData = Bridge.carregarCMS();
@@ -14,17 +27,16 @@
   let ultimoProtocoloRegistrado = null;
   let slideAtual = 0;
   let timerCarrossel = null;
-  let fontScale = 1;
-  let deferredInstallPrompt = null;
 
   const SEARCH_INDEX = [
     { titulo: 'Página Inicial — Apresentação GCM', cat: 'Início', view: 'inicio', keys: 'inicio home apresentacao guarda valparaiso 153' },
     { titulo: 'Notícias da Guarda Civil Municipal', cat: 'Notícias', view: 'noticias', keys: 'noticias materias comunicados fotos operacoes' },
-    { titulo: 'Ouvidoria — Solicitação', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Solicitação', keys: 'ouvidoria solicitacao pedir atendimento protocolo pdf anexo' },
-    { titulo: 'Ouvidoria — Elogios', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Elogio', keys: 'ouvidoria elogios elogiar guarda atendimento' },
-    { titulo: 'Ouvidoria — Sugestões', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Sugestão', keys: 'ouvidoria sugestoes sugestao melhoria' },
-    { titulo: 'Ouvidoria — Reclamações', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Reclamação', keys: 'ouvidoria reclamacoes reclamar problema' },
-    { titulo: 'Ouvidoria — Denúncias', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Denúncia', keys: 'ouvidoria denuncias denunciar anonimo sigilo corregedoria pdf anexo' },
+    { titulo: 'Ouvidoria — Acompanhar Andamento (Linha do Tempo)', cat: 'Ouvidoria', view: 'ouvidoria', ouvtab: 'acompanhar', keys: 'acompanhar protocolo linha do tempo andamento averiguacao setor' },
+    { titulo: 'Ouvidoria — Solicitação', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Solicitação', ouvtab: 'registrar', keys: 'ouvidoria solicitacao pedir atendimento protocolo pdf anexo' },
+    { titulo: 'Ouvidoria — Elogios', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Elogio', ouvtab: 'registrar', keys: 'ouvidoria elogios elogiar guarda atendimento' },
+    { titulo: 'Ouvidoria — Sugestões', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Sugestão', ouvtab: 'registrar', keys: 'ouvidoria sugestoes sugestao melhoria' },
+    { titulo: 'Ouvidoria — Reclamações', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Reclamação', ouvtab: 'registrar', keys: 'ouvidoria reclamacoes reclamar problema' },
+    { titulo: 'Ouvidoria — Denúncias', cat: 'Ouvidoria', view: 'ouvidoria', ouv: 'Denúncia', ouvtab: 'registrar', keys: 'ouvidoria denuncias denunciar anonimo sigilo corregedoria pdf anexo' },
     { titulo: 'Atos Normativos — Resoluções', cat: 'Atos Normativos', view: 'atos', keys: 'atos normativos resolucoes leis 13022 estatuto portarias' },
     { titulo: 'Licitações Fracassadas e Desertas', cat: 'Licitações', view: 'licitacoes', keys: 'licitacoes fracassadas desertas compras' },
     { titulo: 'Plano de Contratações Anual (PCA)', cat: 'Licitações', view: 'licitacoes', keys: 'pca plano contratacoes anual compras' },
@@ -37,7 +49,7 @@
     { titulo: 'Julgamento de Contas pelo Legislativo', cat: 'Planejamento e Contas', view: 'planejamento', subtab: 'julgamento', keys: 'julgamento contas legislativo camara tcm' },
     { titulo: 'Referências Normativas', cat: 'Outras Informações', view: 'outras', keys: 'referencias normativas constituicao susp lai' },
     { titulo: 'Glossário e Termos Técnicos', cat: 'Outras Informações', view: 'outras', keys: 'glossario termos tecnicos dicionario siglas corregedoria' },
-    { titulo: 'Acesso do Servidor — Intranet', cat: 'Intranet', action: 'intranet', keys: 'intranet login servidor guarda matricula senha' }
+    { titulo: 'Portal do Servidor — Intranet', cat: 'Intranet', action: 'intranet', keys: 'intranet login servidor guarda matricula senha' }
   ];
 
   function escapeHtml(str) {
@@ -65,54 +77,15 @@
     el._t = setTimeout(() => el.classList.remove('show'), 3600);
   }
 
-  // ==========================================================================
-  // ACESSIBILIDADE (ALTO CONTRASTE + TAMANHO DA FONTE)
-  // ==========================================================================
-  document.getElementById('btnContrast') && document.getElementById('btnContrast').addEventListener('click', () => {
-    document.body.classList.toggle('high-contrast');
-  });
-
-  function aplicarEscalaFonte() {
-    document.documentElement.style.setProperty('--font-scale', String(fontScale));
+  function normalizar(str) {
+    return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
-  document.getElementById('btnFontInc') && document.getElementById('btnFontInc').addEventListener('click', () => {
-    fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
-    aplicarEscalaFonte();
-  });
-
-  document.getElementById('btnFontDec') && document.getElementById('btnFontDec').addEventListener('click', () => {
-    fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
-    aplicarEscalaFonte();
-  });
-
-  document.getElementById('btnFontReset') && document.getElementById('btnFontReset').addEventListener('click', () => {
-    fontScale = 1;
-    aplicarEscalaFonte();
-  });
-
   // ==========================================================================
-  // NOTÍCIAS: CARROSSEL (5 ÚLTIMAS NO INÍCIO) + ABA NOTÍCIAS + LEITOR COMPLETO
+  // NOTÍCIAS: CARROSSEL (5 ÚLTIMAS) + 4 MINI-NOTÍCIAS + ABA NOTÍCIAS
   // ==========================================================================
   function getNoticiasDestaque() {
     const todas = cmsData.noticias || [];
-    // 4 mini-notícias em grade 2x2 logo abaixo do carrossel (padrão Prefeitura de Valparaíso)
-    const miniGrid = document.getElementById('homeMiniNewsGrid');
-    if (miniGrid) {
-      miniGrid.innerHTML = todas.slice(1, 5).map(n => `
-        <div class="mini-news-card" data-noticia-id="${escapeHtml(n.id)}">
-          <img class="mini-news-thumb" src="${escapeHtml(n.imagem || './noticia-1.jpg')}" alt="${escapeHtml(n.titulo)}" />
-          <div class="mini-news-info">
-            <span class="mini-news-cat">${escapeHtml(n.categoria)} &bull; ${escapeHtml(n.dataPublicacao)}</span>
-            <h3>${escapeHtml(n.titulo)}</h3>
-          </div>
-        </div>
-      `).join('');
-      miniGrid.querySelectorAll('.mini-news-card').forEach(el => {
-        el.addEventListener('click', () => abrirNoticia(el.getAttribute('data-noticia-id')));
-      });
-    }
-
     return todas.slice(0, Bridge.MAX_DESTAQUES_HOME || 5);
   }
 
@@ -225,17 +198,26 @@
   }
 
   function renderGridsNoticias() {
-    // 3 cards mais recentes no Início
-    const homeGrid = document.getElementById('homeNewsGrid');
     const todas = cmsData.noticias || [];
-    if (homeGrid) {
-      homeGrid.innerHTML = todas.slice(0, 3).map(criarCardNoticiaHtml).join('');
-      homeGrid.querySelectorAll('.news-card').forEach(el => {
+
+    // 4 mini-notícias abaixo do carrossel no Início
+    const miniGrid = document.getElementById('homeMiniNewsGrid');
+    if (miniGrid) {
+      miniGrid.innerHTML = todas.slice(1, 5).map(n => `
+        <div class="mini-news-card" data-noticia-id="${escapeHtml(n.id)}">
+          <img class="mini-news-thumb" src="${escapeHtml(n.imagem || './noticia-1.jpg')}" alt="${escapeHtml(n.titulo)}" />
+          <div class="mini-news-info">
+            <span class="mini-news-cat">${escapeHtml(n.categoria)} &bull; ${escapeHtml(n.dataPublicacao)}</span>
+            <h3>${escapeHtml(n.titulo)}</h3>
+          </div>
+        </div>
+      `).join('');
+      miniGrid.querySelectorAll('.mini-news-card').forEach(el => {
         el.addEventListener('click', () => abrirNoticia(el.getAttribute('data-noticia-id')));
       });
     }
 
-    // Todas as notícias registradas na aba Notícias (com filtro)
+    // Aba Notícias (todas registradas com filtro)
     const filtroTexto = normalizar((document.getElementById('filtroNoticiasInput') || {}).value || '');
     const filtroCat = (document.getElementById('filtroNoticiasCat') || {}).value || '';
     const filtradas = todas.filter(n => {
@@ -264,7 +246,7 @@
   document.getElementById('filtroNoticiasCat').addEventListener('change', renderGridsNoticias);
 
   // ==========================================================================
-  // RENDERIZAÇÃO DINÂMICA DAS TABELAS (CMS)
+  // RENDERIZAÇÃO CMS
   // ==========================================================================
   function renderConteudoCMS() {
     renderCarrossel();
@@ -325,7 +307,7 @@
   }
 
   // ==========================================================================
-  // BARRA LATERAL RETRÁTIL E MEGA-MENU
+  // MENU LATERAL RETRÁTIL E MEGA-MENU
   // ==========================================================================
   const sidebarDrawer = document.getElementById('sidebarDrawer');
   const sidebarBackdrop = document.getElementById('sidebarBackdrop');
@@ -364,7 +346,7 @@
   megaOverlay.addEventListener('click', (e) => { if (e.target === megaOverlay) closeMegaMenu(); });
 
   // ==========================================================================
-  // NAVEGAÇÃO
+  // NAVEGAÇÃO E SUB-ABAS
   // ==========================================================================
   function ativarSubtabPlanejamento(subtabId) {
     if (!subtabId) return;
@@ -380,7 +362,21 @@
     btn.addEventListener('click', () => ativarSubtabPlanejamento(btn.getAttribute('data-subtab-target')));
   });
 
-  function navigateTo(viewId, ouvType, subtabId) {
+  function ativarSubtabOuvidoria(ouvtabId) {
+    if (!ouvtabId) return;
+    document.querySelectorAll('#ouvidoriaSubtabs .subtab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-ouvtab-target') === ouvtabId);
+    });
+    document.querySelectorAll('#view-ouvidoria .subtab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'ouvtab-' + ouvtabId);
+    });
+  }
+
+  document.querySelectorAll('#ouvidoriaSubtabs .subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => ativarSubtabOuvidoria(btn.getAttribute('data-ouvtab-target')));
+  });
+
+  function navigateTo(viewId, ouvType, subtabId, ouvtabId) {
     document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
     const target = document.getElementById('view-' + viewId);
     if (target) target.classList.add('active');
@@ -390,8 +386,9 @@
       btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
     });
 
-    if (viewId === 'ouvidoria' && ouvType && ouvType !== 'inicio') {
-      selecionarTipoOuvidoria(ouvType);
+    if (viewId === 'ouvidoria') {
+      if (ouvType && ouvType !== 'inicio') selecionarTipoOuvidoria(ouvType);
+      ativarSubtabOuvidoria(ouvtabId || 'registrar');
     }
     if (viewId === 'planejamento' && subtabId) {
       ativarSubtabPlanejamento(subtabId);
@@ -403,24 +400,30 @@
   }
 
   document.querySelectorAll('[data-view]').forEach(el => {
-    el.addEventListener('click', () => navigateTo(el.getAttribute('data-view'), null, el.getAttribute('data-subtab')));
+    el.addEventListener('click', () => navigateTo(
+      el.getAttribute('data-view'),
+      null,
+      el.getAttribute('data-subtab'),
+      el.getAttribute('data-ouvtab')
+    ));
   });
 
   document.querySelectorAll('[data-nav]').forEach(el => {
-    el.addEventListener('click', () => navigateTo(el.getAttribute('data-nav'), el.getAttribute('data-ouv'), el.getAttribute('data-subtab')));
+    el.addEventListener('click', () => navigateTo(
+      el.getAttribute('data-nav'),
+      el.getAttribute('data-ouv'),
+      el.getAttribute('data-subtab'),
+      el.getAttribute('data-ouvtab')
+    ));
   });
 
   document.getElementById('brandHomeBtn').addEventListener('click', () => navigateTo('inicio'));
 
   // ==========================================================================
-  // BUSCA NO PORTAL (INCLUI NOTÍCIAS)
+  // BUSCA NO PORTAL
   // ==========================================================================
   const searchInput = document.getElementById('portalSearchInput');
   const searchDropdown = document.getElementById('searchResultsDropdown');
-
-  function normalizar(str) {
-    return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  }
 
   searchInput.addEventListener('input', () => {
     const q = normalizar(searchInput.value.trim());
@@ -443,7 +446,7 @@
     const hits = newsHits.concat(staticHits).slice(0, 10);
 
     if (!hits.length) {
-      searchDropdown.innerHTML = '<div class="search-result-item"><strong>Nenhum resultado encontrado</strong><span>Tente buscar por notícias, ouvidoria, licitações ou plano estratégico.</span></div>';
+      searchDropdown.innerHTML = '<div class="search-result-item"><strong>Nenhum resultado encontrado</strong><span>Tente buscar por notícias, ouvidoria, protocolo, licitações ou plano estratégico.</span></div>';
     } else {
       searchDropdown.innerHTML = hits.map((h, i) => `
         <div class="search-result-item" data-hit="${i}">
@@ -459,7 +462,7 @@
           searchInput.value = '';
           if (item.noticiaId) abrirNoticia(item.noticiaId);
           else if (item.action === 'intranet') openIntranet();
-          else navigateTo(item.view, item.ouv, item.subtab);
+          else navigateTo(item.view, item.ouv, item.subtab, item.ouvtab);
         });
       });
     }
@@ -467,11 +470,11 @@
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-box')) searchDropdown.classList.remove('open');
+    if (!e.target.closest('.hero-search-center')) searchDropdown.classList.remove('open');
   });
 
   // ==========================================================================
-  // OUVIDORIA: ANEXOS (PDF, FOTOS, IMAGENS, VÍDEOS) + COMPROVANTE PDF
+  // OUVIDORIA: REGISTRO, ANEXOS, PDF E LINHA DO TEMPO DE ANDAMENTO
   // ==========================================================================
   function selecionarTipoOuvidoria(tipo) {
     tipoOuvidoriaAtual = tipo;
@@ -492,10 +495,8 @@
     document.getElementById('grpOuvContato').style.display = anon ? 'none' : 'flex';
   });
 
-  // Upload de múltiplos arquivos
   const dropzone = document.getElementById('uploadDropzone');
   const fileInput = document.getElementById('ouvAnexosInput');
-
   dropzone.addEventListener('click', () => fileInput.click());
 
   function renderAnexosPendentes() {
@@ -523,13 +524,11 @@
   }
 
   fileInput.addEventListener('change', () => {
-    const files = Array.from(fileInput.files || []);
-    files.forEach(f => {
+    Array.from(fileInput.files || []).forEach(f => {
       let tipoLabel = 'Documento';
       if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) tipoLabel = 'PDF';
       else if (f.type.startsWith('image/')) tipoLabel = 'Imagem';
       else if (f.type.startsWith('video/')) tipoLabel = 'Vídeo';
-
       anexosPendentes.push({
         nome: f.name,
         mime: f.type || 'application/octet-stream',
@@ -552,11 +551,88 @@
     return `GCM-VAL-${ano}-${rand}`;
   }
 
-  // Monta HTML oficial A4 para o Comprovante de Protocolo em PDF
+  // Renderiza a Linha do Tempo completa de um protocolo
+  function exibirLinhaDoTempoProtocolo(reg) {
+    const container = document.getElementById('timelineResultadoContainer');
+    if (!container || !reg) return;
+
+    const tramitacao = Array.isArray(reg.tramitacao) && reg.tramitacao.length
+      ? reg.tramitacao
+      : Bridge.criarTramitacaoInicial(reg);
+
+    const etapaAtiva = tramitacao.find(t => t.status === 'em_andamento') || tramitacao[tramitacao.length - 1];
+    const setorAtual = etapaAtiva ? etapaAtiva.setor : 'Ouvidoria GCM';
+    const badgeLabel = (st) => {
+      if (st === 'concluida') return '<span class="badge-status badge-verde">Concluída</span>';
+      if (st === 'em_andamento') return '<span class="badge-status badge-amarelo">Em Andamento</span>';
+      return '<span class="badge-status badge-cinza">Aguardando</span>';
+    };
+
+    container.innerHTML = `
+      <div class="panel-box">
+        <div class="timeline-header-card">
+          <div>
+            <div style="font-size:11.5px; color:#64748b; text-transform:uppercase; font-weight:700;">Acompanhamento de Protocolo</div>
+            <h3 style="margin:2px 0 4px; font-size:19px;">${escapeHtml(reg.protocolo)}</h3>
+            <div style="font-size:13px; color:#334155;">
+              <strong>Tipo:</strong> ${escapeHtml(reg.tipo)} &bull;
+              <strong>Assunto:</strong> ${escapeHtml(reg.assunto)} &bull;
+              <strong>Setor Atual:</strong> ${escapeHtml(setorAtual)}
+            </div>
+            <div style="font-size:12px; color:#64748b; margin-top:3px;">
+              Registrado em ${escapeHtml(reg.dataHora)} &bull; Anexos: ${(reg.anexos || []).length}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-verde" id="btnTimelinePdf">Baixar Comprovante em PDF</button>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:14px;">Linha do Tempo da Averiguação</h3>
+        <div class="timeline-list">
+          ${tramitacao.map(step => `
+            <div class="timeline-step ${escapeHtml(step.status)}">
+              <span class="tl-dot"></span>
+              <div class="tl-top">
+                <strong>${escapeHtml(step.etapa)}. ${escapeHtml(step.titulo)}</strong>
+                ${badgeLabel(step.status)}
+              </div>
+              <div class="tl-sector">Setor: ${escapeHtml(step.setor)}</div>
+              <div class="tl-date">${escapeHtml(step.dataHora)}</div>
+              <p class="tl-desc" style="margin-top:6px;">${escapeHtml(step.descricao)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnTimelinePdf').addEventListener('click', () => baixarComprovantePdf(reg));
+  }
+
+  function abrirAcompanhamentoProtocolo(protocoloNum) {
+    const lista = cmsData.ouvidoria_manifestacoes || [];
+    const achado = lista.find(r => r.protocolo.toUpperCase() === protocoloNum.toUpperCase());
+    ativarSubtabOuvidoria('acompanhar');
+    const inp = document.getElementById('consultaProtocoloInput');
+    if (inp) inp.value = protocoloNum;
+    if (achado) {
+      exibirLinhaDoTempoProtocolo(achado);
+    } else {
+      document.getElementById('timelineResultadoContainer').innerHTML = `
+        <div class="panel-box" style="border-left:4px solid #b91c1c;">
+          <h3 style="color:#b91c1c;">Protocolo não localizado</h3>
+          <p>O número <strong>${escapeHtml(protocoloNum)}</strong> não foi encontrado nos registros deste dispositivo. Verifique se o código foi digitado corretamente.</p>
+        </div>
+      `;
+    }
+  }
+
   function montarHtmlComprovantePdf(reg) {
     const listaAnexosHtml = (reg.anexos && reg.anexos.length)
       ? `<ul style="margin:6px 0 0 18px; padding:0;">${reg.anexos.map(a => `<li>${escapeHtml(a.nome)} (${escapeHtml(a.tipoLabel)} — ${escapeHtml(a.tamanho)})</li>`).join('')}</ul>`
       : 'Nenhum arquivo anexado.';
+    const tramitacao = Array.isArray(reg.tramitacao) && reg.tramitacao.length ? reg.tramitacao : Bridge.criarTramitacaoInicial(reg);
+    const etapaAtiva = tramitacao.find(t => t.status === 'em_andamento') || tramitacao[0];
 
     return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -564,21 +640,21 @@
 <meta charset="UTF-8" />
 <title>Comprovante de Protocolo — ${escapeHtml(reg.protocolo)}</title>
 <style>
-  @page { size: A4 portrait; margin: 18mm 18mm 18mm 18mm; }
-  body { font-family: Arial, Helvetica, sans-serif; color: #111111; font-size: 12pt; line-height: 1.5; margin: 0; padding: 0; }
-  .header { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #12314a; padding-bottom: 12px; margin-bottom: 18px; }
+  @page { size: A4 portrait; margin: 18mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111111; font-size: 11.5pt; line-height: 1.5; margin: 0; }
+  .header { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid #0d3b75; padding-bottom: 12px; margin-bottom: 18px; }
   .header img { width: 64px; height: 64px; object-fit: contain; }
-  .header h1 { font-size: 14pt; margin: 0; color: #12314a; text-transform: uppercase; }
+  .header h1 { font-size: 13.5pt; margin: 0; color: #0d3b75; text-transform: uppercase; }
   .header p { font-size: 10pt; margin: 2px 0 0; color: #334155; }
-  .proto-banner { background: #f1f5f9; border: 1.5px solid #12314a; padding: 12px 16px; margin-bottom: 18px; }
+  .proto-banner { background: #f1f5f9; border: 1.5px solid #0d3b75; padding: 12px 16px; margin-bottom: 16px; }
   .proto-banner span { font-size: 9.5pt; text-transform: uppercase; color: #475569; display: block; }
-  .proto-banner strong { font-size: 16pt; color: #12314a; letter-spacing: 0.6px; }
+  .proto-banner strong { font-size: 16pt; color: #0d3b75; letter-spacing: 0.6px; }
   table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 10.5pt; }
   th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f8fafc; width: 28%; color: #12314a; }
+  th { background: #f8fafc; width: 28%; color: #0d3b75; }
   .relato-box { border: 1px solid #cbd5e1; padding: 12px; margin-bottom: 16px; text-align: justify; font-size: 11pt; }
   .legal { font-size: 9.5pt; color: #334155; text-align: justify; border-top: 1px solid #cbd5e1; padding-top: 12px; margin-top: 18px; }
-  .footer { margin-top: 24px; font-size: 9pt; color: #64748b; text-align: center; }
+  .footer { margin-top: 22px; font-size: 9pt; color: #64748b; text-align: center; }
 </style>
 </head>
 <body>
@@ -586,18 +662,16 @@
     <img src="__LOGO__" alt="Brasão GCM Valparaíso de Goiás" />
     <div>
       <h1>Prefeitura Municipal de Valparaíso de Goiás</h1>
-      <p>Guarda Civil Municipal — Ouvidoria Cidadã<br/>Comprovante Oficial de Registro de Manifestação</p>
+      <p>Guarda Civil Municipal — Ouvidoria Cidadã<br/>Comprovante Oficial de Registro e Acompanhamento de Manifestação</p>
     </div>
   </div>
-
   <div class="proto-banner">
     <span>Número do Protocolo Oficial</span>
     <strong>${escapeHtml(reg.protocolo)}</strong>
   </div>
-
   <table>
     <tr><th>Tipo de Manifestação</th><td><strong>${escapeHtml(reg.tipo)}</strong></td></tr>
-    <tr><th>Situação Atual</th><td>${escapeHtml(reg.status)}</td></tr>
+    <tr><th>Etapa / Setor Atual</th><td>${escapeHtml(etapaAtiva.titulo)} — ${escapeHtml(etapaAtiva.setor)}</td></tr>
     <tr><th>Data e Hora do Registro</th><td>${escapeHtml(reg.dataHora)}</td></tr>
     <tr><th>Manifestante</th><td>${escapeHtml(reg.nome)}</td></tr>
     <tr><th>Contato</th><td>${escapeHtml(reg.contato)}</td></tr>
@@ -605,17 +679,12 @@
     <tr><th>Bairro / Localidade</th><td>${escapeHtml(reg.bairro)}</td></tr>
     <tr><th>Arquivos Anexados</th><td>${listaAnexosHtml}</td></tr>
   </table>
-
-  <div style="font-weight:bold; color:#12314a; margin-bottom:6px; font-size:11pt;">Relato Registrado:</div>
+  <div style="font-weight:bold; color:#0d3b75; margin-bottom:6px; font-size:11pt;">Relato Registrado:</div>
   <div class="relato-box">${escapeHtml(reg.descricao).replace(/\n/g, '<br/>')}</div>
-
   <div class="legal">
-    Certificamos que a manifestação acima descrita foi devidamente registrada no sistema de Ouvidoria da Guarda Civil Municipal de Valparaíso de Goiás sob o protocolo <strong>${escapeHtml(reg.protocolo)}</strong>. O tratamento e a resposta oficial obedecem aos prazos estabelecidos pela Lei Federal nº 13.460/2017 e pela Lei Federal nº 12.527/2011 (Lei de Acesso à Informação), assegurando-se o sigilo da identidade do manifestante quando requerido.
+    Certificamos que a manifestação acima descrita foi registrada na Ouvidoria da Guarda Civil Municipal de Valparaíso de Goiás sob o protocolo <strong>${escapeHtml(reg.protocolo)}</strong>. O cidadão pode acompanhar a tramitação por setor diretamente no Portal Oficial, na aba "Acompanhar Andamento (Linha do Tempo)", observados os prazos da Lei Federal nº 13.460/2017 e da Lei Federal nº 12.527/2011.
   </div>
-
-  <div class="footer">
-    Documento gerado eletronicamente pelo Portal Oficial da Guarda Civil Municipal de Valparaíso de Goiás — Emergência 153.
-  </div>
+  <div class="footer">Documento gerado eletronicamente pelo Portal Oficial da Guarda Civil Municipal de Valparaíso de Goiás — Emergência 153.</div>
 </body>
 </html>`;
   }
@@ -625,18 +694,13 @@
     const htmlBase = montarHtmlComprovantePdf(reg);
     const nomePdf = `Protocolo-Ouvidoria-${reg.protocolo}.pdf`;
 
-    // Se rodando no executável Electron (.exe), gera PDF nativo direto
     if (window.portalAPI && typeof window.portalAPI.salvarRelatorioPdf === 'function') {
       const res = await window.portalAPI.salvarRelatorioPdf(htmlBase, nomePdf, false);
-      if (res && res.ok) {
-        showToast('Comprovante em PDF salvo com sucesso.');
-      } else if (!res || !res.cancelado) {
-        showToast('Não foi possível salvar o PDF.');
-      }
+      if (res && res.ok) showToast('Comprovante em PDF salvo com sucesso.');
+      else if (!res || !res.cancelado) showToast('Não foi possível salvar o PDF.');
       return;
     }
 
-    // No navegador (GitHub Pages / celular), abre documento A4 pronto para Salvar em PDF
     const logoUrl = new URL('./logo.png', window.location.href).href;
     const htmlWeb = htmlBase.replace(/__LOGO__/g, logoUrl);
     const win = window.open('', '_blank');
@@ -659,14 +723,21 @@
     box.innerHTML = lista.slice(0, 5).map(r => `
       <div style="padding:10px 0; border-bottom:1px solid #eef2f6;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="color:#12314a;">${escapeHtml(r.protocolo)}</strong>
+          <strong style="color:#0d3b75;">${escapeHtml(r.protocolo)}</strong>
           <span class="badge-status badge-verde">${escapeHtml(r.status)}</span>
         </div>
         <div style="font-size:12px; color:#4b5a6b; margin-top:2px;">${escapeHtml(r.tipo)} &bull; ${escapeHtml(r.assunto)}</div>
         <div style="font-size:11px; color:#64748b; margin-top:2px;">Anexos: ${(r.anexos || []).length} &bull; ${escapeHtml(r.dataHora)}</div>
-        <button type="button" class="btn btn-outline" data-pdf-proto="${escapeHtml(r.protocolo)}" style="height:28px; font-size:11.5px; margin-top:6px; padding:0 10px;">Baixar PDF</button>
+        <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-azul" data-tl-proto="${escapeHtml(r.protocolo)}" style="height:28px; font-size:11px; padding:0 10px;">Ver Andamento</button>
+          <button type="button" class="btn btn-outline" data-pdf-proto="${escapeHtml(r.protocolo)}" style="height:28px; font-size:11px; padding:0 10px;">PDF</button>
+        </div>
       </div>
     `).join('');
+
+    box.querySelectorAll('[data-tl-proto]').forEach(btn => {
+      btn.addEventListener('click', () => abrirAcompanhamentoProtocolo(btn.getAttribute('data-tl-proto')));
+    });
 
     box.querySelectorAll('[data-pdf-proto]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -692,6 +763,7 @@
     }
 
     const protocolo = gerarProtocolo();
+    const agora = new Date().toLocaleString('pt-BR');
     const registro = {
       protocolo: protocolo,
       tipo: tipoOuvidoriaAtual,
@@ -702,9 +774,10 @@
       bairro: bairro,
       descricao: descricao,
       anexos: anexosPendentes.slice(),
-      dataHora: new Date().toLocaleString('pt-BR'),
-      status: 'Registrado'
+      dataHora: agora,
+      status: 'Em Triagem'
     };
+    registro.tramitacao = Bridge.criarTramitacaoInicial(registro);
 
     cmsData.ouvidoria_manifestacoes.unshift(registro);
     Bridge.salvarCMS(cmsData);
@@ -725,28 +798,17 @@
     if (ultimoProtocoloRegistrado) baixarComprovantePdf(ultimoProtocoloRegistrado);
   });
 
+  document.getElementById('btnVerLinhaDoTempoRecem').addEventListener('click', () => {
+    if (ultimoProtocoloRegistrado) abrirAcompanhamentoProtocolo(ultimoProtocoloRegistrado.protocolo);
+  });
+
   document.getElementById('btnConsultarProtocolo').addEventListener('click', () => {
     const num = document.getElementById('consultaProtocoloInput').value.trim().toUpperCase();
-    const out = document.getElementById('consultaProtocoloResultado');
     if (!num) {
-      out.innerHTML = '<span style="color:#b91c1c;">Informe o número do protocolo para consultar.</span>';
+      showToast('Digite o número do protocolo para acompanhar o andamento.');
       return;
     }
-    const lista = cmsData.ouvidoria_manifestacoes || [];
-    const achado = lista.find(r => r.protocolo.toUpperCase() === num);
-    if (!achado) {
-      out.innerHTML = '<div style="padding:10px; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; color:#991b1b;">Protocolo não localizado nos registros deste dispositivo.</div>';
-      return;
-    }
-    out.innerHTML = `
-      <div style="padding:12px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px;">
-        <strong>${escapeHtml(achado.protocolo)}</strong> &mdash; <span class="badge-status badge-verde">${escapeHtml(achado.status)}</span><br/>
-        <small><strong>Tipo:</strong> ${escapeHtml(achado.tipo)} | <strong>Assunto:</strong> ${escapeHtml(achado.assunto)}</small><br/>
-        <small><strong>Anexos:</strong> ${(achado.anexos || []).length} | <strong>Registrado em:</strong> ${escapeHtml(achado.dataHora)}</small><br/>
-        <button type="button" class="btn btn-verde" id="btnConsultaPdf" style="height:30px; font-size:12px; margin-top:8px;">Baixar Comprovante em PDF</button>
-      </div>
-    `;
-    document.getElementById('btnConsultaPdf').addEventListener('click', () => baixarComprovantePdf(achado));
+    abrirAcompanhamentoProtocolo(num);
   });
 
   // ==========================================================================
@@ -777,7 +839,7 @@
   });
 
   // ==========================================================================
-  // TELA DE LOGIN DA INTRANET (APENAS MATRÍCULA/LOGIN E SENHA)
+  // TELA DE LOGIN DO PORTAL DO SERVIDOR (INTRANET — APENAS MATRÍCULA E SENHA)
   // ==========================================================================
   const intranetScreen = document.getElementById('intranetScreen');
   const intranetFeedback = document.getElementById('intranetFeedback');
@@ -798,7 +860,6 @@
 
   document.getElementById('btnOpenIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnSideIntranet').addEventListener('click', openIntranet);
-  const btnQuickInt = document.getElementById('btnQuickIntranet'); if (btnQuickInt) btnQuickInt.addEventListener('click', openIntranet);
   document.getElementById('btnMegaIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnFooterIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnCloseIntranet').addEventListener('click', closeIntranet);
@@ -808,30 +869,6 @@
     intranetFeedback.classList.add('show');
     showToast('A autenticação interna dos servidores será vinculada na próxima etapa.');
   });
-
-  // ==========================================================================
-  // PWA RESTRITO À ÁREA DO SERVIDOR (NUNCA EXIBIDO NA ÁREA PÚBLICA)
-  // ==========================================================================
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-
-  const btnInstallServidor = document.getElementById('btnInstallAppServidor');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    if (btnInstallServidor) btnInstallServidor.style.display = 'inline-flex';
-  });
-
-  if (btnInstallServidor) {
-    btnInstallServidor.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      btnInstallServidor.style.display = 'none';
-    });
-  }
 
   if (window.portalAPI && typeof window.portalAPI.carregarDados === 'function') {
     window.portalAPI.carregarDados().then((d) => {

@@ -295,12 +295,72 @@
     return salvarCMS(dados);
   }
 
+
+  function definirSetorDestinoOuvidoria(assunto) {
+    const a = String(assunto || '').toLowerCase();
+    if (a.includes('corregedoria') || a.includes('conduta')) return 'Corregedoria GCM';
+    if (a.includes('patrulhamento') || a.includes('ronda') || a.includes('trânsito') || a.includes('transito')) return 'Inspetoria Operacional';
+    if (a.includes('patrimônio') || a.includes('patrimonio') || a.includes('escola')) return 'Subcomando / Operações';
+    if (a.includes('processo') || a.includes('transparência') || a.includes('transparencia')) return 'Setor Administrativo e Transparência';
+    return 'Ouvidoria / Comando Geral';
+  }
+
+  function criarTramitacaoInicial(reg) {
+    const setorDestino = definirSetorDestinoOuvidoria(reg.assunto);
+    const qtdAnexos = (reg.anexos || []).length;
+    const textoAnexos = qtdAnexos > 0 ? (' com ' + qtdAnexos + ' arquivo(s) anexado(s)') : '';
+    return [
+      {
+        etapa: 1,
+        titulo: 'Protocolo Registrado',
+        setor: 'Portal Público — Ouvidoria Digital',
+        status: 'concluida',
+        dataHora: reg.dataHora,
+        descricao: 'Manifestação do tipo ' + reg.tipo + ' registrada oficialmente' + textoAnexos + ' sob o protocolo ' + reg.protocolo + '.'
+      },
+      {
+        etapa: 2,
+        titulo: 'Triagem e Análise Preliminar',
+        setor: 'Ouvidoria GCM',
+        status: 'em_andamento',
+        dataHora: reg.dataHora,
+        descricao: 'Manifestação recebida na fila da Ouvidoria para conferência documental, classificação de prioridade e validação de sigilo.'
+      },
+      {
+        etapa: 3,
+        titulo: 'Encaminhamento ao Setor Competente',
+        setor: setorDestino,
+        status: 'pendente',
+        dataHora: 'Aguardando movimentação',
+        descricao: 'Será encaminhada eletronicamente via Intranet ao setor responsável (' + setorDestino + ') para conhecimento e providências.'
+      },
+      {
+        etapa: 4,
+        titulo: 'Em Averiguação e Diligência',
+        setor: setorDestino,
+        status: 'pendente',
+        dataHora: 'Aguardando movimentação',
+        descricao: 'Apuração técnica dos fatos relatados, análise dos anexos enviados e elaboração de parecer ou relatório setorial.'
+      },
+      {
+        etapa: 5,
+        titulo: 'Resposta Oficial e Conclusão',
+        setor: 'Ouvidoria GCM',
+        status: 'pendente',
+        dataHora: 'Prazo legal: até 30 dias (Lei nº 13.460/2017)',
+        descricao: 'Consolidação da resposta oficial e disponibilização da conclusão ao manifestante.'
+      }
+    ];
+  }
+
   global.GCMIntranetBridge = {
     STORAGE_KEY: CMS_STORAGE_KEY,
     PERFIS_INTERNOS_ADMIN: PERFIS_INTERNOS_ADMIN,
     MAX_DESTAQUES_HOME: 5,
     carregarCMS: carregarCMS,
     salvarCMS: salvarCMS,
-    publicarNoticia: publicarNoticia
+    publicarNoticia: publicarNoticia,
+    definirSetorDestinoOuvidoria: definirSetorDestinoOuvidoria,
+    criarTramitacaoInicial: criarTramitacaoInicial
   };
 })(window);
