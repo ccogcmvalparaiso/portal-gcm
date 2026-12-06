@@ -96,6 +96,23 @@
   // ==========================================================================
   function getNoticiasDestaque() {
     const todas = cmsData.noticias || [];
+    // 4 mini-notícias em grade 2x2 logo abaixo do carrossel (padrão Prefeitura de Valparaíso)
+    const miniGrid = document.getElementById('homeMiniNewsGrid');
+    if (miniGrid) {
+      miniGrid.innerHTML = todas.slice(1, 5).map(n => `
+        <div class="mini-news-card" data-noticia-id="${escapeHtml(n.id)}">
+          <img class="mini-news-thumb" src="${escapeHtml(n.imagem || './noticia-1.jpg')}" alt="${escapeHtml(n.titulo)}" />
+          <div class="mini-news-info">
+            <span class="mini-news-cat">${escapeHtml(n.categoria)} &bull; ${escapeHtml(n.dataPublicacao)}</span>
+            <h3>${escapeHtml(n.titulo)}</h3>
+          </div>
+        </div>
+      `).join('');
+      miniGrid.querySelectorAll('.mini-news-card').forEach(el => {
+        el.addEventListener('click', () => abrirNoticia(el.getAttribute('data-noticia-id')));
+      });
+    }
+
     return todas.slice(0, Bridge.MAX_DESTAQUES_HOME || 5);
   }
 
