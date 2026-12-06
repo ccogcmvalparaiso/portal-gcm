@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gcm-valparaiso-portal-v2';
+const CACHE_NAME = 'gcm-valparaiso-portal-v3';
 const ARQUIVOS = [
   './',
   './index.html',
@@ -8,7 +8,12 @@ const ARQUIVOS = [
   './manifest.json',
   './logo.png',
   './icon.png',
-  './icon-192.png'
+  './icon-192.png',
+  './noticia-1.jpg',
+  './noticia-2.jpg',
+  './noticia-3.jpg',
+  './noticia-4.jpg',
+  './noticia-5.jpg'
 ];
 
 self.addEventListener('install', (ev) => {

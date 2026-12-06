@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1b7f4b" />
-  <meta name="description" content="Portal Oficial de Apresentacao, Transparencia e Ouvidoria da Guarda Civil Municipal de Valparaiso de Goias." />
+  <meta name="theme-color" content="#12314a" />
+  <meta name="description" content="Portal Oficial de Apresentação, Notícias, Transparência e Ouvidoria da Guarda Civil Municipal de Valparaíso de Goiás." />
   <title>GCM Valparaíso de Goiás — Portal Oficial e Transparência</title>
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -13,13 +13,13 @@
 </head>
 <body>
 
-  <!-- BACKDROP E BARRA LATERAL RETRATIL (SOME AO CLICAR NO MENU, NOS ITENS OU FORA) -->
+  <!-- BACKDROP E BARRA LATERAL RETRÁTIL (SOME AO CLICAR NO MENU, NOS ITENS OU FORA) -->
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <aside class="sidebar" id="sidebarDrawer" aria-label="Menu lateral retratil">
+  <aside class="sidebar" id="sidebarDrawer" aria-label="Menu lateral retrátil">
     <div class="sidebar-header">
       <div class="sidebar-header-title">
-        <img src="./logo.png" alt="Brasao GCM" />
+        <img src="./logo.png" alt="Brasão GCM Valparaíso" />
         <span>MENU DO PORTAL</span>
       </div>
       <button class="sidebar-close-btn" id="btnCloseSidebar" title="Recolher menu lateral" aria-label="Recolher menu lateral">
@@ -28,11 +28,16 @@
     </div>
 
     <nav class="sidebar-nav">
-      <div class="sidebar-section-label">Navegacao Publica</div>
+      <div class="sidebar-section-label">Navegação Pública</div>
 
       <button class="sidebar-item active" data-view="inicio">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span>Inicio</span>
+        <span>Início</span>
+      </button>
+
+      <button class="sidebar-item" data-view="noticias">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8"/><path d="M10 10h8"/><path d="M10 14h4"/></svg>
+        <span>Notícias</span>
       </button>
 
       <button class="sidebar-item" data-view="atos">
@@ -42,7 +47,7 @@
 
       <button class="sidebar-item" data-view="licitacoes">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 4l6 6-9 9-6-6 9-9z"/><path d="M4 20h16"/></svg>
-        <span>Licitacoes</span>
+        <span>Licitações</span>
       </button>
 
       <button class="sidebar-item" data-view="contratos">
@@ -67,7 +72,7 @@
 
       <button class="sidebar-item" data-view="outras">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-        <span>Outras Informacoes</span>
+        <span>Outras Informações</span>
       </button>
     </nav>
 
@@ -81,12 +86,26 @@
 
   <div class="portal-shell">
     <div class="main-wrapper">
-      <div class="top-accent-bar"></div>
+
+      <!-- BARRA SUPERIOR DE ACESSIBILIDADE (PADRÃO PREFEITURA DE VALPARAÍSO) -->
+      <div class="accessibility-bar">
+        <div class="acc-left">
+          <span><strong>PREFEITURA MUNICIPAL DE VALPARAÍSO DE GOIÁS</strong> &bull; GUARDA CIVIL MUNICIPAL</span>
+          <span>EMERGÊNCIA 24H: <strong>153</strong></span>
+        </div>
+        <div class="acc-right">
+          <span>ACESSIBILIDADE:</span>
+          <button class="acc-btn" id="btnContrast">ALTO CONTRASTE</button>
+          <button class="acc-btn" id="btnFontInc">A+</button>
+          <button class="acc-btn" id="btnFontReset">A</button>
+          <button class="acc-btn" id="btnFontDec">A-</button>
+        </div>
+      </div>
 
       <!-- TOPBAR -->
       <header class="topbar">
         <div class="topbar-left">
-          <button class="topbar-menu-btn" id="btnToggleSidebar" title="Abrir ou recolher barra lateral" aria-label="Abrir ou recolher barra lateral">
+          <button class="topbar-menu-btn" id="btnToggleSidebar" title="Abrir ou recolher menu lateral" aria-label="Abrir ou recolher menu lateral">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -95,36 +114,24 @@
           </button>
 
           <div class="brand-mini" id="brandHomeBtn">
-            <img src="./logo.png" alt="Brasao GCM Valparaiso de Goias" />
+            <img src="./logo.png" alt="Brasão Oficial GCM Valparaíso de Goiás" />
             <div class="brand-mini-text">
               <strong>GCM VALPARAÍSO DE GOIÁS</strong>
-              <span>Portal Institucional e Transparência</span>
+              <span>Portal Institucional, Notícias e Transparência</span>
             </div>
           </div>
 
           <div class="search-box">
-            <input type="text" id="portalSearchInput" placeholder="Busca no portal (ex: plano estrategico, ouvidoria, contratos...)" autocomplete="off" />
+            <input type="text" id="portalSearchInput" placeholder="O que você procura? (ex: notícias, ouvidoria, licitações...)" autocomplete="off" />
             <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <div class="search-results-dropdown" id="searchResultsDropdown"></div>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <button class="btn btn-outline" id="btnToggleMegaMenu">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-            Transparência
-          </button>
-
-          <button class="btn btn-erro" id="btnReclamarErro">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            Reclamar um erro
-          </button>
-
-          <button class="btn btn-install" id="btnInstallApp" style="display:none;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Instalar App
-          </button>
-
+          <button class="btn btn-outline" data-nav="noticias">Notícias</button>
+          <button class="btn btn-outline" id="btnToggleMegaMenu">Transparência</button>
+          <button class="btn btn-verde" id="btnReclamarErro">Reclamar um erro</button>
           <button class="btn btn-intranet" id="btnOpenIntranet">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             Acesso do Servidor
@@ -202,9 +209,10 @@
                 </ul>
               </div>
               <div class="megamenu-group">
-                <h3>Intranet do Servidor</h3>
+                <h3>Comunicação e Intranet</h3>
                 <ul>
-                  <li><button id="btnMegaIntranet">Login do Guarda Municipal</button></li>
+                  <li><button data-nav="noticias">Notícias da Corporação</button></li>
+                  <li><button id="btnMegaIntranet">Acesso do Servidor (Intranet)</button></li>
                 </ul>
               </div>
             </div>
@@ -212,35 +220,97 @@
         </div>
       </div>
 
-      <!-- CONTEUDO PRINCIPAL -->
+      <!-- CONTEÚDO DAS VIEWS -->
       <main class="content-area">
 
-        <!-- VIEW 1: INICIO -->
+        <!-- VIEW 1: INÍCIO -->
         <section class="view-section active" id="view-inicio">
-          <div class="hero-banner">
-            <div class="hero-left">
-              <img class="hero-logo" src="./logo.png" alt="Brasao Oficial da GCM Valparaiso de Goias" />
-              <div>
-                <span class="hero-badge">Prefeitura Municipal de Valparaíso de Goiás</span>
-                <h1>Guarda Civil Municipal de Valparaíso de Goiás</h1>
-                <p>Portal oficial de apresentação institucional, transparência pública, acesso à informação e Ouvidoria cidadã. Proteção municipal preventiva, ordem pública e serviço permanente à população.</p>
-                <div class="hero-cta">
-                  <button class="btn btn-verde" data-nav="ouvidoria" data-ouv="Solicitação">Registrar na Ouvidoria</button>
-                  <button class="btn btn-outline" data-nav="planejamento" data-subtab="estrategico" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.35);">Plano Estratégico</button>
-                  <button class="btn btn-outline" id="btnHeroIntranet" style="background:#fff; color:#111; border-color:#fff;">Acesso do Servidor</button>
+          <!-- Bloco Principal: Carrossel das 5 Últimas Notícias + Serviços Mais Acessados -->
+          <div class="home-portal-hero">
+            <div class="news-carousel" id="homeNewsCarousel" aria-label="Destaques de Notícias da GCM">
+              <div class="carousel-track" id="carouselTrack"></div>
+              <div class="carousel-controls">
+                <div class="carousel-dots" id="carouselDots"></div>
+                <div class="carousel-arrows">
+                  <button class="carousel-arrow" id="btnCarouselPrev" aria-label="Notícia anterior">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button class="carousel-arrow" id="btnCarouselNext" aria-label="Próxima notícia">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
                 </div>
               </div>
             </div>
 
-            <div class="hero-emergency">
-              <span>Emergência GCM</span>
-              <strong>153</strong>
-              <small>Atendimento 24 horas<br/>Valparaíso de Goiás — GO</small>
-            </div>
+            <aside class="quick-services-panel">
+              <div>
+                <h3>Serviços Mais Acessados</h3>
+                <ul class="quick-services-list">
+                  <li>
+                    <button data-nav="ouvidoria" data-ouv="inicio">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      Ouvidoria e Denúncias
+                    </button>
+                  </li>
+                  <li>
+                    <button data-nav="noticias">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/></svg>
+                      Notícias da Guarda Municipal
+                    </button>
+                  </li>
+                  <li>
+                    <button data-nav="planejamento" data-subtab="estrategico">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg>
+                      Plano Estratégico (2026–2030)
+                    </button>
+                  </li>
+                  <li>
+                    <button data-nav="licitacoes">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-9 9-6-6 9-9z"/><path d="M4 20h16"/></svg>
+                      Licitações e PCA
+                    </button>
+                  </li>
+                  <li>
+                    <button data-nav="contratos">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                      Contratos e Pagamentos
+                    </button>
+                  </li>
+                  <li>
+                    <button data-nav="atos">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/></svg>
+                      Atos Normativos e Resoluções
+                    </button>
+                  </li>
+                  <li>
+                    <button id="btnQuickIntranet">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      Acesso do Servidor (Intranet)
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="emergency-strip">
+                <div>
+                  <span>Emergência GCM — 24h</span>
+                  <small style="color:#b9cedf; font-size:11.5px;">Valparaíso de Goiás — GO</small>
+                </div>
+                <strong>153</strong>
+              </div>
+            </aside>
           </div>
 
+          <!-- Últimas Notícias (Cards rápidos abaixo do carrossel) -->
           <div class="section-header">
-            <h2 class="section-title">Acesso Rápido ao Portal</h2>
+            <h2 class="section-title">Últimas Notícias</h2>
+            <button class="btn btn-outline" data-nav="noticias">Ver todas as notícias &rarr;</button>
+          </div>
+          <div class="news-grid" id="homeNewsGrid"></div>
+
+          <!-- Acesso Rápido à Transparência -->
+          <div class="section-header">
+            <h2 class="section-title">Transparência e Acesso à Informação</h2>
           </div>
 
           <div class="cards-grid">
@@ -249,7 +319,7 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
               <h3>Ouvidoria GCM</h3>
-              <p>Envie solicitações, elogios, sugestões, reclamações ou denúncias e acompanhe pelo número de protocolo oficial.</p>
+              <p>Registre solicitações, elogios, sugestões, reclamações ou denúncias, anexe arquivos (PDF, fotos e vídeos) e emita o comprovante oficial de protocolo em PDF.</p>
               <span class="card-link">Acessar Ouvidoria &rarr;</span>
             </div>
 
@@ -258,7 +328,7 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               </div>
               <h3>Atos Normativos</h3>
-              <p>Consulte resoluções, portarias, estatuto geral e atos oficiais publicados pelo setor responsável via Intranet.</p>
+              <p>Consulte leis, resoluções, portarias e atos oficiais que regem a atuação da Guarda Civil Municipal de Valparaíso de Goiás.</p>
               <span class="card-link">Ver Resoluções &rarr;</span>
             </div>
 
@@ -267,7 +337,7 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-9 9-6-6 9-9z"/><path d="M4 20h16"/></svg>
               </div>
               <h3>Licitações e Contratos</h3>
-              <p>Plano de Contratações Anual (PCA), licitações desertas/fracassadas, sanções e ordem cronológica de pagamentos.</p>
+              <p>Acompanhe o Plano de Contratações Anual (PCA), licitações desertas e fracassadas, sanções administrativas e a ordem cronológica de pagamentos.</p>
               <span class="card-link">Consultar Licitações &rarr;</span>
             </div>
 
@@ -276,7 +346,7 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg>
               </div>
               <h3>Planejamento e Contas</h3>
-              <p>Plano Estratégico 2026–2030, relatórios de gestão e atividades operacionais e julgamento de contas pelo Legislativo.</p>
+              <p>Consulte o Plano Estratégico 2026–2030, relatórios de gestão e atividades operacionais e o julgamento de contas pelo Legislativo Municipal.</p>
               <span class="card-link">Ver Plano Estratégico &rarr;</span>
             </div>
 
@@ -285,7 +355,7 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>
               </div>
               <h3>LGPD e Governo Digital</h3>
-              <p>Política de Privacidade, carta de serviços ao cidadão e acesso automatizado aos dados abertos (API).</p>
+              <p>Política de Privacidade, carta de serviços digitais ao cidadão e acesso automatizado aos dados abertos em conformidade com a legislação vigente.</p>
               <span class="card-link">Acessar LGPD &rarr;</span>
             </div>
 
@@ -294,16 +364,10 @@
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               </div>
               <h3>Outras Informações</h3>
-              <p>Referências normativas federais e municipais, além do glossário oficial de termos técnicos de transparência.</p>
+              <p>Consulte referências normativas federais e municipais, bem como o glossário completo de termos técnicos de transparência e gestão pública.</p>
               <span class="card-link">Consultar Referências &rarr;</span>
             </div>
           </div>
-
-          <div class="section-header">
-            <h2 class="section-title">Comunicados e Publicações Oficiais</h2>
-          </div>
-
-          <div class="info-grid-2" id="listaAvisosOficiais"></div>
 
           <div class="section-header">
             <h2 class="section-title">Institucional — Quem Somos</h2>
@@ -324,19 +388,62 @@
               </ul>
             </div>
             <div class="panel-box">
-              <h3>Governança e Vinculação Municipal</h3>
-              <p>Este portal segue os padrões institucionais de transparência municipal para vinculação direta à Prefeitura de Valparaíso de Goiás, com atualizações de conteúdo realizadas exclusivamente por servidores autorizados na Intranet.</p>
+              <h3>Vinculação com a Prefeitura</h3>
+              <p>Este portal segue a identidade visual e os padrões de transparência da Prefeitura Municipal de Valparaíso de Goiás, preparado para vinculação institucional direta e atualização contínua de conteúdos por meio da Intranet dos servidores.</p>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 2: OUVIDORIA (SEM EMOJIS) -->
+        <!-- VIEW 2: NOTÍCIAS (LISTA COMPLETA DE TODAS AS NOTÍCIAS REGISTRADAS) -->
+        <section class="view-section" id="view-noticias">
+          <div class="page-header-box">
+            <div>
+              <div class="breadcrumb">Início / Notícias</div>
+              <h2>Notícias da Guarda Civil Municipal</h2>
+              <p>Acompanhe todas as publicações, ações preventivas, operações, capacitações e comunicados oficiais da corporação.</p>
+            </div>
+            <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="filtroNoticiasInput" placeholder="Filtrar notícias por título, categoria ou assunto..." style="flex:1; min-width:240px; height:40px; padding:0 14px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px;" />
+            <select id="filtroNoticiasCat" style="height:40px; padding:0 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px; background:#fff;">
+              <option value="">Todas as categorias</option>
+              <option value="TRANSPARÊNCIA">Transparência</option>
+              <option value="OPERAÇÕES">Operações</option>
+              <option value="TECNOLOGIA">Tecnologia</option>
+              <option value="CAPACITAÇÃO">Capacitação</option>
+              <option value="OUVIDORIA">Ouvidoria</option>
+            </select>
+          </div>
+
+          <div class="news-grid" id="todasNoticiasGrid"></div>
+        </section>
+
+        <!-- VIEW 2B: LEITURA COMPLETA DA NOTÍCIA -->
+        <section class="view-section" id="view-noticia-detalhe">
+          <div class="page-header-box">
+            <div>
+              <div class="breadcrumb">Início / Notícias / Leitura</div>
+              <h2>Notícia Oficial</h2>
+              <p>Publicação institucional da Guarda Civil Municipal de Valparaíso de Goiás.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" data-nav="noticias">&larr; Todas as Notícias</button>
+              <button class="btn btn-azul" data-nav="inicio">Ir para o Início</button>
+            </div>
+          </div>
+
+          <article class="article-container" id="articleDetalheBox"></article>
+        </section>
+
+        <!-- VIEW 3: OUVIDORIA (COM ANEXOS PDF/FOTOS/VÍDEOS + COMPROVANTE PDF) -->
         <section class="view-section" id="view-ouvidoria">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / Ouvidoria</div>
               <h2>Ouvidoria da Guarda Civil Municipal</h2>
-              <p>Canal oficial de comunicação entre o cidadão e a GCM Valparaíso de Goiás para registro de solicitações, elogios, sugestões, reclamações e denúncias.</p>
+              <p>Canal oficial de comunicação entre o cidadão e a GCM Valparaíso de Goiás para registro de solicitações, elogios, sugestões, reclamações e denúncias, com envio de anexos e emissão de protocolo em PDF.</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
@@ -420,65 +527,75 @@
 
                 <div class="form-group">
                   <label for="ouvBairro">Bairro / Localidade (Valparaíso de Goiás)</label>
-                  <input type="text" id="ouvBairro" placeholder="Ex: Etapa A, Parque Esplanada, Céu Azul" />
+                  <input type="text" id="ouvBairro" placeholder="Ex.: Etapa A, Parque Esplanada, Céu Azul" />
                 </div>
 
                 <div class="form-group full">
                   <label for="ouvDescricao">Relato Detalhado da Manifestação *</label>
-                  <textarea id="ouvDescricao" rows="5" required placeholder="Descreva com clareza os fatos, datas, locais ou o pedido formal..."></textarea>
+                  <textarea id="ouvDescricao" rows="5" required placeholder="Descreva com clareza os fatos, datas, locais ou a solicitação formal..."></textarea>
                 </div>
 
-                <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:10px;">
-                  <button type="reset" class="btn btn-outline">Limpar</button>
-                  <button type="submit" class="btn btn-verde">Enviar Manifestação e Gerar Protocolo</button>
+                <!-- ANEXAR ARQUIVOS: PDF, FOTOS, IMAGENS E VÍDEOS -->
+                <div class="form-group full">
+                  <label>Anexar Arquivos Comprobatórios (Opcional — PDF, Fotos, Imagens ou Vídeos)</label>
+                  <div class="upload-dropzone" id="uploadDropzone">
+                    <strong>Clique aqui para selecionar arquivos</strong>
+                    <small>Formatos aceitos: PDF, JPG, PNG, WEBP, MP4, MOV e WEBM (múltiplos arquivos permitidos).</small>
+                    <input type="file" id="ouvAnexosInput" multiple accept=".pdf,image/*,video/*" style="display:none;" />
+                  </div>
+                  <div class="attachments-list" id="ouvAnexosList"></div>
+                </div>
+
+                <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                  <button type="reset" class="btn btn-outline" id="btnLimparOuv">Limpar</button>
+                  <button type="submit" class="btn btn-azul">Registrar Manifestação e Gerar Protocolo</button>
                 </div>
               </form>
 
               <div class="protocolo-box" id="protocoloBox">
                 <strong>Manifestação registrada com sucesso.</strong>
                 <div class="protocolo-num" id="protocoloGerado">GCM-VAL-2026-000000</div>
-                <p style="font-size:13px; color:#166534;">Guarde este número para consultar o andamento. O tratamento e a resposta oficial são realizados exclusivamente pela pasta da Ouvidoria na Intranet, conforme a Lei Federal nº 13.460/2017.</p>
+                <p style="font-size:13px; color:#166534; margin-bottom:12px;">Guarde este número para acompanhamento. Você pode baixar abaixo o comprovante oficial de registro em formato PDF contendo todos os dados e a relação de arquivos anexados.</p>
+                <button type="button" class="btn btn-verde" id="btnBaixarPdfProtocolo">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                  Gerar / Baixar Comprovante em PDF
+                </button>
               </div>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:18px;">
               <div class="panel-box">
                 <h3>Consultar Protocolo</h3>
-                <p style="margin-bottom:12px;">Informe o número do protocolo para verificar a situação da manifestação:</p>
+                <p style="margin-bottom:12px;">Informe o número do protocolo para verificar a situação da manifestação ou reemitir o comprovante em PDF:</p>
                 <div style="display:flex; gap:8px;">
-                  <input type="text" id="consultaProtocoloInput" placeholder="Ex: GCM-VAL-2026-..." style="flex:1; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
-                  <button class="btn btn-verde" id="btnConsultarProtocolo">Consultar</button>
+                  <input type="text" id="consultaProtocoloInput" placeholder="Ex.: GCM-VAL-2026-..." style="flex:1; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;" />
+                  <button class="btn btn-azul" id="btnConsultarProtocolo">Consultar</button>
                 </div>
                 <div id="consultaProtocoloResultado" style="margin-top:12px; font-size:13px;"></div>
               </div>
 
               <div class="panel-box">
                 <h3>Últimos Protocolos Registrados</h3>
-                <div id="listaProtocolosLocais" style="margin-top:10px; font-size:13px; color:#526071;">
+                <div id="listaProtocolosLocais" style="margin-top:10px; font-size:13px; color:#4b5a6b;">
                   Nenhuma manifestação registrada neste dispositivo.
                 </div>
               </div>
 
               <div class="panel-box">
                 <h3>Prazos e Garantia Legal</h3>
-                <p>A Ouvidoria atua com fundamento na <strong>Lei nº 13.460/2017</strong> e na <strong>Lei nº 12.527/2011 (LAI)</strong>. Manifestações referentes à conduta funcional são encaminhadas à pasta da <strong>Corregedoria GCM</strong>.</p>
+                <p>A Ouvidoria atua com fundamento na <strong>Lei Federal nº 13.460/2017</strong> e na <strong>Lei Federal nº 12.527/2011 (LAI)</strong>. Manifestações sigilosas têm sua identidade preservada e, quando relacionadas à conduta funcional, são encaminhadas à Corregedoria da corporação.</p>
               </div>
             </div>
           </div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Pasta Exclusiva <strong>Ouvidoria GCM</strong> (triagem e resposta) e encaminhamento sigiloso à <strong>Corregedoria GCM</strong> quando aplicável.</span>
-            <span>Perfis autorizados: Ouvidor e Administrador</span>
-          </div>
         </section>
 
-        <!-- VIEW 3: ATOS NORMATIVOS -->
+        <!-- VIEW 4: ATOS NORMATIVOS -->
         <section class="view-section" id="view-atos">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / Atos Normativos / Resoluções</div>
               <h2>Atos Normativos e Resoluções</h2>
-              <p>Base legal, resoluções administrativas e portarias oficiais da Guarda Civil Municipal de Valparaíso de Goiás.</p>
+              <p>Base legal, resoluções administrativas e portarias oficiais aplicáveis à Guarda Civil Municipal de Valparaíso de Goiás.</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
@@ -497,39 +614,29 @@
               <tbody id="tbodyAtosNormativos"></tbody>
             </table>
           </div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Novas resoluções, portarias e alterações são publicadas diretamente pelos servidores responsáveis.</span>
-            <span>Perfis autorizados: Comando Geral, Corregedoria e Administrador</span>
-          </div>
         </section>
 
-        <!-- VIEW 4: LICITACOES -->
+        <!-- VIEW 5: LICITAÇÕES -->
         <section class="view-section" id="view-licitacoes">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / Licitações</div>
               <h2>Licitações — Transparência nas Contratações</h2>
-              <p>Licitações Fracassadas e Desertas, Plano de Contratações Anual (PCA) e Sanções Administrativas (Lei Federal nº 14.133/2021).</p>
+              <p>Acompanhamento de Licitações Fracassadas e Desertas, Plano de Contratações Anual (PCA) e Sanções Administrativas (Lei Federal nº 14.133/2021).</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
 
           <div class="info-grid-3" id="gridLicitacoes"></div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Pasta Exclusiva <strong>Setor Administrativo e Licitações</strong>.</span>
-            <span>Perfis autorizados: Administrativo e Administrador</span>
-          </div>
         </section>
 
-        <!-- VIEW 5: CONTRATOS -->
+        <!-- VIEW 6: CONTRATOS -->
         <section class="view-section" id="view-contratos">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / Contratos / Ordem Cronológica de Pagamentos</div>
               <h2>Contratos e Ordem Cronológica de Pagamentos</h2>
-              <p>Consulta pública à ordem cronológica de exigibilidade das obrigações financeiras (art. 141 da Lei Federal nº 14.133/2021).</p>
+              <p>Consulta pública à ordem cronológica de exigibilidade das obrigações financeiras, em conformidade com o art. 141 da Lei Federal nº 14.133/2021.</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
@@ -547,20 +654,15 @@
               <tbody id="tbodyContratos"></tbody>
             </table>
           </div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Pasta Exclusiva <strong>Setor Administrativo e Licitações</strong>.</span>
-            <span>Perfis autorizados: Administrativo e Administrador</span>
-          </div>
         </section>
 
-        <!-- VIEW 6: LGPD E GOVERNO DIGITAL -->
+        <!-- VIEW 7: LGPD E GOVERNO DIGITAL -->
         <section class="view-section" id="view-lgpd">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / LGPD e Governo Digital</div>
               <h2>LGPD e Governo Digital</h2>
-              <p>Conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), Carta de Serviços e Dados Abertos.</p>
+              <p>Conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei Federal nº 13.709/2018), Carta de Serviços e Dados Abertos.</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
@@ -573,31 +675,25 @@
             <div class="panel-box">
               <h3>Serviços Digitais</h3>
               <ul>
-                <li>Registro e acompanhamento de Ouvidoria online;</li>
-                <li>Consulta a atos normativos e transparência pública;</li>
-                <li>Canal "Reclamar um erro" para melhoria contínua do portal;</li>
-                <li>Acesso via Web, Aplicativo (PWA) e versão Desktop.</li>
+                <li>Registro e acompanhamento de Ouvidoria online com envio de anexos e comprovante em PDF;</li>
+                <li>Consulta pública de notícias, atos normativos, licitações e contratos;</li>
+                <li>Canal "Reclamar um erro" para melhoria contínua do portal institucional.</li>
               </ul>
             </div>
             <div class="panel-box">
               <h3>Dados Abertos (API)</h3>
-              <p>Estrutura padronizada em JSON compatível com exportação em formato aberto para integração automatizada com o Portal da Transparência da Prefeitura de Valparaíso de Goiás e órgãos de controle externo (TCM-GO).</p>
+              <p>Estrutura padronizada em formato aberto (JSON) preparada para integração automatizada com o Portal da Transparência da Prefeitura Municipal de Valparaíso de Goiás e com os órgãos de controle externo (TCM-GO).</p>
             </div>
-          </div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Atualização de políticas de privacidade e parâmetros de dados abertos.</span>
-            <span>Perfis autorizados: Administrador e Comando Geral</span>
           </div>
         </section>
 
-        <!-- VIEW 7: PLANEJAMENTO E PRESTACAO DE CONTAS (COM PLANO ESTRATEGICO COMPLETO) -->
+        <!-- VIEW 8: PLANEJAMENTO E PRESTAÇÃO DE CONTAS (PLANO ESTRATÉGICO ELABORADO) -->
         <section class="view-section" id="view-planejamento">
           <div class="page-header-box">
             <div>
               <div class="breadcrumb">Início / Planejamento e Prestação de Contas</div>
               <h2>Planejamento e Prestação de Contas</h2>
-              <p>Plano Estratégico 2026–2030, Relatório de Gestão ou Atividades e Julgamento de Contas pelo Legislativo Municipal.</p>
+              <p>Plano Estratégico 2026–2030, Relatório de Gestão ou Atividades e Julgamento de Contas pelo Poder Legislativo Municipal.</p>
             </div>
             <button class="btn btn-outline" data-nav="inicio">&larr; Voltar ao Início</button>
           </div>
@@ -608,18 +704,16 @@
             <button class="subtab-btn" data-subtab-target="julgamento">Julgamento de Contas pelo Legislativo</button>
           </div>
 
-          <!-- SUB-ABA A: PLANO ESTRATEGICO ELABORADO -->
           <div class="subtab-panel active" id="subtab-estrategico">
             <div class="plan-doc-header">
               <h3>Plano Estratégico Institucional — GCM Valparaíso de Goiás (Ciclo 2026–2030)</h3>
-              <p style="font-size:13.5px; color:#526071;">
-                Documento-modelo de planejamento plurianual destinado a orientar a modernização tecnológica, o patrulhamento preventivo, a capacitação continuada e a governança administrativa da Guarda Civil Municipal de Valparaíso de Goiás, em conformidade com o art. 144, § 8º, da Constituição Federal, a Lei Federal nº 13.022/2014 e a Lei nº 13.675/2018 (SUSP).
+              <p>
+                Documento-modelo de planejamento plurianual destinado a orientar a modernização tecnológica, o patrulhamento preventivo, a capacitação continuada e a governança administrativa da Guarda Civil Municipal de Valparaíso de Goiás, em conformidade com o art. 144, § 8º, da Constituição Federal, a Lei Federal nº 13.022/2014 e a Lei Federal nº 13.675/2018 (SUSP).
               </p>
               <div class="plan-doc-meta">
                 <span><strong>Horizonte:</strong> 2026 a 2030</span>
                 <span><strong>Revisão:</strong> Semestral (Comando e Subcomando)</span>
                 <span><strong>Status:</strong> Modelo Institucional Estruturado</span>
-                <span><strong>Edição:</strong> Via Intranet (Pasta Comando)</span>
               </div>
             </div>
 
@@ -670,7 +764,7 @@
                     <td><strong>Eixo 2 — Prevenção, Ronda Escolar e Proteção Patrimonial</strong></td>
                     <td>Ampliar a presença preventiva em escolas municipais, praças, unidades de saúde e corredores comerciais por setores.</td>
                     <td>Cobertura diária de 100% das unidades escolares prioritárias e redução progressiva do tempo médio de resposta pelo 153.</td>
-                    <td>Número de rondas preventivas/mês e tempo médio de atendimento (minutos).</td>
+                    <td>Número de rondas preventivas por mês e tempo médio de atendimento (minutos).</td>
                     <td>Subcomando / Inspetoria</td>
                   </tr>
                   <tr>
@@ -700,8 +794,8 @@
                 <span>Fase 1 — 2026 a 2027</span>
                 <h4>Estruturação e Transformação Digital</h4>
                 <ul>
-                  <li>Consolidação do Portal Público e da Ouvidoria Digital;</li>
-                  <li>Implantação modular da Intranet com controle de acesso por setor;</li>
+                  <li>Consolidação do Portal Público, Notícias e Ouvidoria Digital;</li>
+                  <li>Implantação modular da Intranet com níveis de acesso atribuídos internamente;</li>
                   <li>Operação plena do CCO Viaturas e do sistema de Escala e Ponto;</li>
                   <li>Padronização dos procedimentos operacionais (POPs).</li>
                 </ul>
@@ -729,7 +823,6 @@
             </div>
           </div>
 
-          <!-- SUB-ABA B: RELATORIO DE GESTAO -->
           <div class="subtab-panel" id="subtab-relatorio">
             <div class="table-wrap">
               <table class="data-table">
@@ -746,7 +839,6 @@
             </div>
           </div>
 
-          <!-- SUB-ABA C: JULGAMENTO DE CONTAS -->
           <div class="subtab-panel" id="subtab-julgamento">
             <div class="panel-box">
               <h3>Julgamento de Contas pelo Poder Legislativo Municipal</h3>
@@ -754,14 +846,9 @@
               <p><span class="badge-status badge-cinza">Aguardando vinculação oficial com o Legislativo Municipal e TCM-GO</span></p>
             </div>
           </div>
-
-          <div class="sector-governance-bar">
-            <span><strong>Gestão via Intranet:</strong> Atualização do Plano Estratégico e publicação de Relatórios de Gestão vinculados às pastas de direção.</span>
-            <span>Perfis autorizados: Comando Geral, Subcomando e Administrador</span>
-          </div>
         </section>
 
-        <!-- VIEW 8: OUTRAS INFORMACOES -->
+        <!-- VIEW 9: OUTRAS INFORMAÇÕES -->
         <section class="view-section" id="view-outras">
           <div class="page-header-box">
             <div>
@@ -777,12 +864,12 @@
               <h3>Referências Normativas</h3>
               <ul style="margin-top:10px;">
                 <li><strong>Constituição Federal (Art. 144, § 8º):</strong> Autoriza os Municípios a constituírem guardas municipais destinadas à proteção de seus bens, serviços e instalações.</li>
-                <li><strong>Lei nº 13.022/2014:</strong> Estatuto Geral das Guardas Municipais.</li>
-                <li><strong>Lei nº 13.675/2018:</strong> Sistema Único de Segurança Pública (SUSP).</li>
-                <li><strong>Lei nº 12.527/2011 (LAI):</strong> Lei de Acesso à Informação Pública.</li>
-                <li><strong>Lei nº 13.460/2017:</strong> Direitos dos usuários dos serviços públicos e normas de Ouvidoria.</li>
-                <li><strong>Lei nº 13.709/2018 (LGPD):</strong> Lei Geral de Proteção de Dados Pessoais.</li>
-                <li><strong>Lei nº 14.133/2021:</strong> Nova Lei de Licitações e Contratos Administrativos.</li>
+                <li><strong>Lei Federal nº 13.022/2014:</strong> Estatuto Geral das Guardas Municipais.</li>
+                <li><strong>Lei Federal nº 13.675/2018:</strong> Sistema Único de Segurança Pública (SUSP).</li>
+                <li><strong>Lei Federal nº 12.527/2011 (LAI):</strong> Lei de Acesso à Informação Pública.</li>
+                <li><strong>Lei Federal nº 13.460/2017:</strong> Direitos dos usuários dos serviços públicos e normas de Ouvidoria.</li>
+                <li><strong>Lei Federal nº 13.709/2018 (LGPD):</strong> Lei Geral de Proteção de Dados Pessoais.</li>
+                <li><strong>Lei Federal nº 14.133/2021:</strong> Nova Lei de Licitações e Contratos Administrativos.</li>
               </ul>
             </div>
 
@@ -802,18 +889,19 @@
 
       </main>
 
-      <!-- RODAPE -->
+      <!-- RODAPÉ -->
       <footer class="site-footer">
         <div class="footer-inner">
           <div class="footer-brand">
-            <img src="./logo.png" alt="Brasao GCM Valparaiso" />
+            <img src="./logo.png" alt="Brasão GCM Valparaíso" />
             <div>
               <strong>Guarda Civil Municipal de Valparaíso de Goiás</strong>
-              <span>Portal de Apresentação Pública, Transparência e Ouvidoria &bull; Emergência: 153</span>
+              <span>Portal de Apresentação Pública, Notícias, Transparência e Ouvidoria &bull; Emergência: 153</span>
             </div>
           </div>
           <div class="footer-links">
             <button data-nav="inicio">Início</button>
+            <button data-nav="noticias">Notícias</button>
             <button data-nav="planejamento" data-subtab="estrategico">Plano Estratégico</button>
             <button data-nav="ouvidoria" data-ouv="inicio">Ouvidoria</button>
             <button data-nav="lgpd">Privacidade (LGPD)</button>
@@ -825,48 +913,36 @@
   </div>
 
   <!-- ========================================================================
-       TELA DE LOGIN DA INTRANET (TEMA BRANCO — PADRAO ESCALA GCM)
-       Preparada com a matriz de perfis/pastas por setor para integracao futura
+       TELA DE LOGIN DA INTRANET (TEMA BRANCO — APENAS MATRÍCULA E SENHA)
+       Os perfis/níveis de acesso serão vinculados internamente pelo Administrador
        ======================================================================== -->
   <div class="intranet-screen" id="intranetScreen" aria-hidden="true">
     <div class="intranet-topbar">
       <div class="intranet-topbar-brand">
-        <img src="./logo.png" alt="Brasao GCM" />
+        <img src="./logo.png" alt="Brasão GCM" />
         <div>
           <strong>INTRANET — GCM VALPARAÍSO DE GOIÁS</strong>
-          <span>Acesso Restrito aos Servidores com Controle por Setor</span>
+          <span>Acesso Restrito aos Servidores</span>
         </div>
       </div>
-      <button class="btn btn-outline" id="btnCloseIntranet">&larr; Voltar ao Portal Público</button>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-azul" id="btnInstallAppServidor" style="display:none;">Instalar Aplicativo (Servidor)</button>
+        <button class="btn btn-outline" id="btnCloseIntranet">&larr; Voltar ao Portal Público</button>
+      </div>
     </div>
 
     <div class="intranet-body">
       <div class="intranet-card">
         <div class="intranet-logo-wrap">
-          <img src="./logo.png" alt="Brasao GCM Valparaiso" />
+          <img src="./logo.png" alt="Brasão GCM Valparaíso" />
           <h2>Acesso do Servidor</h2>
-          <p>Autenticação funcional vinculada à pasta do setor responsável</p>
+          <p>Informe sua matrícula funcional e senha para acessar a Intranet</p>
         </div>
 
         <form class="intranet-form" id="formLoginIntranet">
           <div>
-            <label for="loginSetor">Setor / Perfil de Acesso</label>
-            <select id="loginSetor" required>
-              <option value="guarda">Guarda Municipal (Escala / CCO)</option>
-              <option value="ouvidor">Ouvidoria (Pasta Exclusiva Ouvidoria)</option>
-              <option value="corregedor">Corregedoria (Pasta Exclusiva Corregedoria)</option>
-              <option value="rh">Recursos Humanos (Pasta Exclusiva RH)</option>
-              <option value="administrativo">Administrativo (Licitações / Contratos)</option>
-              <option value="inspetoria">Inspetoria (Supervisão Operacional)</option>
-              <option value="subcomando">Subcomando</option>
-              <option value="comando">Comando Geral</option>
-              <option value="administrador">Administrador do Sistema</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="loginUsuario">Matrícula / Usuário Funcional</label>
-            <input type="text" id="loginUsuario" placeholder="Digite sua matrícula ou usuário" required autocomplete="username" />
+            <label for="loginUsuario">Matrícula / Login</label>
+            <input type="text" id="loginUsuario" placeholder="Digite sua matrícula ou login" required autocomplete="username" />
           </div>
 
           <div>
@@ -874,22 +950,11 @@
             <input type="password" id="loginSenha" placeholder="Digite sua senha" required autocomplete="current-password" />
           </div>
 
-          <button type="submit" class="btn-intranet-submit">Entrar na Intranet</button>
+          <button type="submit" class="btn-intranet-submit">Entrar</button>
         </form>
 
-        <div class="intranet-feedback" id="intranetFeedback"></div>
-
-        <div class="intranet-rbac-box">
-          <strong>Controle de Acesso por Setor (Arquitetura Modular):</strong>
-          Cada servidor terá permissão restrita à pasta do seu setor para publicar e alterar informações refletidas neste portal:
-          <ul class="intranet-rbac-list">
-            <li>Corregedor &rarr; Pasta Corregedoria</li>
-            <li>Ouvidor &rarr; Pasta Ouvidoria</li>
-            <li>RH &rarr; Pasta Recursos Humanos</li>
-            <li>Administrativo &rarr; Licitações / Contratos</li>
-            <li>Inspetoria &rarr; Operações / Escalas</li>
-            <li>Comando / Admin &rarr; Direção e Gestão</li>
-          </ul>
+        <div class="intranet-feedback" id="intranetFeedback">
+          <strong>Módulos internos em implantação:</strong> O acesso do servidor e os níveis de permissão por setor (Ouvidoria, Corregedoria, Notícias, RH, Administrativo, Inspetoria, Comando e Subcomando) serão cadastrados e vinculados internamente pelo Administrador na próxima etapa.
         </div>
       </div>
     </div>
@@ -902,19 +967,19 @@
         <h3>Reclamar um erro no Portal</h3>
         <button class="modal-close" id="btnCloseModalErro">&times;</button>
       </div>
-      <p style="font-size:13px; color:#526071; margin-bottom:14px;">Encontrou algum link inativo, informação desatualizada ou dificuldade técnica neste portal? Registre abaixo:</p>
+      <p class="justify-text" style="font-size:13px; color:#4b5a6b; margin-bottom:14px;">Encontrou algum link inativo, informação desatualizada ou dificuldade técnica neste portal? Registre abaixo para análise da equipe responsável:</p>
       <form id="formErroPortal" style="display:flex; flex-direction:column; gap:12px;">
         <div class="form-group">
           <label for="erroPagina">Página / Seção com problema</label>
-          <input type="text" id="erroPagina" placeholder="Ex: Ouvidoria, Plano Estratégico, Licitações" required />
+          <input type="text" id="erroPagina" placeholder="Ex.: Notícias, Ouvidoria, Licitações" required />
         </div>
         <div class="form-group">
           <label for="erroDetalhes">Descrição técnica do erro</label>
-          <textarea id="erroDetalhes" rows="4" placeholder="Descreva o ocorrido..." required></textarea>
+          <textarea id="erroDetalhes" rows="4" placeholder="Descreva o ocorrido com o máximo de detalhes..." required></textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
           <button type="button" class="btn btn-outline" id="btnCancelarErro">Cancelar</button>
-          <button type="submit" class="btn btn-verde">Enviar Relato</button>
+          <button type="submit" class="btn btn-azul">Enviar Relato</button>
         </div>
       </form>
     </div>
