@@ -1404,3 +1404,130 @@ button {
   }
   .article-content { padding: 18px 16px 24px; }
 }
+
+
+/* ==========================================================================
+   CORREÇÕES DE ALINHAMENTO TOPO + MINIATURAS + CELULAR (v7.0)
+   ========================================================================== */
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.hero-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hero-search-center {
+  flex: 1;
+  max-width: 440px;
+  min-width: 180px;
+}
+
+.mini-news-thumb {
+  object-position: center top;
+}
+
+.carousel-slide img {
+  object-position: center top;
+}
+
+.pref-srv-ico svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 720px) {
+  .hero-top-row {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .hero-brand-wrap {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+  }
+  .btn-top-servidor {
+    order: 2;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  .hero-search-center {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .brand-mini img {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-mini-text strong {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pref-srv-ico {
+    width: 18px;
+    height: 18px;
+  }
+  .pref-srv-ico svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+
+/* ==========================================================================
+   REDES SOCIAIS OFICIAIS NO RODAPÉ (v8.0)
+   ========================================================================== */
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-social-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--pref-dourado-claro);
+}
+
+.footer-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(229, 160, 36, 0.55);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.social-icon-btn:hover {
+  background: var(--pref-dourado);
+  border-color: var(--pref-dourado);
+  color: var(--pref-azul-escuro);
+  transform: translateY(-2px);
+}

@@ -7,7 +7,7 @@
   <meta name="description" content="Portal Oficial de Apresentação, Notícias, Transparência e Ouvidoria da Guarda Civil Municipal de Valparaíso de Goiás." />
   <title>GCM Valparaíso de Goiás — Portal Oficial e Transparência</title>
   <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
 
@@ -40,7 +40,7 @@
     </nav>
 
     <div class="sidebar-footer">
-      <button class="sidebar-item" id="btnSideIntranet"><span>Portal do Servidor</span></button>
+      <button class="sidebar-item" id="btnSideIntranet"><span>Intranet</span></button>
     </div>
   </aside>
 
@@ -62,62 +62,48 @@
           </div>
         </div>
 
-        <div class="hero-right-controls">
-          <div class="hero-search-center">
-            <input type="text" id="portalSearchInput" placeholder="O que você procura?" autocomplete="off" />
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <div class="search-results-dropdown" id="searchResultsDropdown"></div>
-          </div>
-
-          <button class="btn-top-servidor" id="btnOpenIntranet">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Portal do Servidor
-          </button>
+        <div class="hero-search-center">
+          <input type="text" id="portalSearchInput" placeholder="O que você procura?" autocomplete="off" />
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <div class="search-results-dropdown" id="searchResultsDropdown"></div>
         </div>
+
+        <button class="btn-top-servidor" id="btnOpenIntranet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Intranet
+        </button>
       </div>
 
       <!-- Barra Horizontal de Portais Públicos (6 itens: 1 linha no PC, 3x2 no celular) -->
       <nav class="portals-strip" aria-label="Portais de acesso rápido">
         <div class="portals-strip-inner">
           <button class="portal-pill-btn" data-nav="ouvidoria" data-ouvtab="registrar">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></span>
             <span class="portal-pill-text"><small>Portal do</small><strong>Cidadão</strong></span>
           </button>
 
           <button class="portal-pill-btn" data-nav="ouvidoria" data-ouvtab="acompanhar">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
             <span class="portal-pill-text"><small>Acompanhar</small><strong>Protocolo</strong></span>
           </button>
 
           <button class="portal-pill-btn" data-nav="noticias">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><rect x="7" y="7" width="5" height="4"/><line x1="14" y1="8" x2="17" y2="8"/><line x1="14" y1="11" x2="17" y2="11"/><line x1="7" y1="15" x2="17" y2="15"/></svg></span>
             <span class="portal-pill-text"><small>Portal de</small><strong>Notícias</strong></span>
           </button>
 
           <button class="portal-pill-btn" id="btnToggleMegaMenu">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg></span>
             <span class="portal-pill-text"><small>Portal da</small><strong>Transparência</strong></span>
           </button>
 
           <button class="portal-pill-btn" data-nav="planejamento" data-subtab="estrategico">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"/><polyline points="5 15 10 10 14 13 20 6"/><polyline points="16 6 20 6 20 10"/></svg></span>
             <span class="portal-pill-text"><small>Plano</small><strong>Estratégico</strong></span>
           </button>
 
           <button class="portal-pill-btn" data-nav="lgpd">
-            <span class="portal-pill-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            </span>
+            <span class="portal-pill-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg></span>
             <span class="portal-pill-text"><small>Acesso à</small><strong>Informação</strong></span>
           </button>
         </div>
@@ -197,7 +183,7 @@
               <h3>Comunicação e Intranet</h3>
               <ul>
                 <li><button data-nav="noticias">Notícias da Corporação</button></li>
-                <li><button id="btnMegaIntranet">Portal do Servidor (Intranet)</button></li>
+                <li><button id="btnMegaIntranet">Intranet</button></li>
               </ul>
             </div>
           </div>
@@ -233,19 +219,19 @@
           <aside class="pref-services-box">
             <h3>Serviços Mais Acessados</h3>
             <ul class="pref-services-list">
-              <li><button data-nav="ouvidoria" data-ouvtab="registrar"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Ouvidoria GCM</button></li>
-              <li><button data-nav="ouvidoria" data-ouvtab="acompanhar"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Acompanhar Protocolo</button></li>
-              <li><button data-nav="ouvidoria" data-ouv="Denúncia" data-ouvtab="registrar"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg></span>Registrar Denúncia</button></li>
-              <li><button data-nav="noticias"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16"/></svg></span>Todas as Notícias</button></li>
-              <li><button data-nav="atos"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18"/><path d="M5 7h14"/></svg></span>Atos Normativos</button></li>
-              <li><button data-nav="licitacoes"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4l6 6-9 9-6-6 9-9z"/></svg></span>Licitações e PCA</button></li>
-              <li><button data-nav="contratos"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></span>Contratos e Pagamentos</button></li>
-              <li><button data-nav="planejamento" data-subtab="estrategico"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-3 3 2 4-5"/></svg></span>Plano Estratégico</button></li>
-              <li><button data-nav="planejamento" data-subtab="relatorio"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></span>Relatórios de Gestão</button></li>
-              <li><button data-nav="planejamento" data-subtab="julgamento"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg></span>Contas pelo Legislativo</button></li>
-              <li><button data-nav="lgpd"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/></svg></span>LGPD e Dados Abertos</button></li>
-              <li><button data-nav="outras"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/></svg></span>Glossário e Referências</button></li>
-              <li><button id="btnReclamarErro"><span class="pref-srv-ico"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg></span>Reclamar um Erro</button></li>
+              <li><button data-nav="ouvidoria" data-ouvtab="registrar"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></span>Ouvidoria GCM</button></li>
+              <li><button data-nav="ouvidoria" data-ouvtab="acompanhar"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>Acompanhar Protocolo</button></li>
+              <li><button data-nav="ouvidoria" data-ouv="Denúncia" data-ouvtab="registrar"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><line x1="12" y1="8" x2="12" y2="12.5"/><circle cx="12" cy="16" r="0.8" fill="currentColor"/></svg></span>Registrar Denúncia</button></li>
+              <li><button data-nav="noticias"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><rect x="7" y="7" width="5" height="4"/><line x1="14" y1="8" x2="17" y2="8"/><line x1="14" y1="11" x2="17" y2="11"/><line x1="7" y1="15" x2="17" y2="15"/></svg></span>Todas as Notícias</button></li>
+              <li><button data-nav="atos"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 21h8"/><path d="M4 7h16"/><path d="M6 7l-2.5 5.5a3 3 0 0 0 5 0L6 7z"/><path d="M18 7l-2.5 5.5a3 3 0 0 0 5 0L18 7z"/></svg></span>Atos Normativos</button></li>
+              <li><button data-nav="licitacoes"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 3-6-6 3-3z"/><path d="M11 7L4 14l3 3 7-7"/><path d="M3 21h18"/></svg></span>Licitações e PCA</button></li>
+              <li><button data-nav="contratos"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>Contratos e Pagamentos</button></li>
+              <li><button data-nav="planejamento" data-subtab="estrategico"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"/><polyline points="5 15 10 10 14 13 20 6"/><polyline points="16 6 20 6 20 10"/></svg></span>Plano Estratégico</button></li>
+              <li><button data-nav="planejamento" data-subtab="relatorio"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="5" width="3" height="15"/></svg></span>Relatórios de Gestão</button></li>
+              <li><button data-nav="planejamento" data-subtab="julgamento"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M12 3l9 7H3l9-7z"/><line x1="6" y1="10" x2="6" y2="21"/><line x1="10" y1="10" x2="10" y2="21"/><line x1="14" y1="10" x2="14" y2="21"/><line x1="18" y1="10" x2="18" y2="21"/></svg></span>Contas pelo Legislativo</button></li>
+              <li><button data-nav="lgpd"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg></span>LGPD e Dados Abertos</button></li>
+              <li><button data-nav="outras"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"/><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"/></svg></span>Glossário e Referências</button></li>
+              <li><button id="btnReclamarErro"><span class="pref-srv-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg></span>Reclamar um Erro</button></li>
             </ul>
           </aside>
         </div>
@@ -753,13 +739,30 @@
             <span>Portal de Apresentação Pública, Notícias, Transparência e Ouvidoria &bull; Emergência: 153</span>
           </div>
         </div>
+        <div class="footer-social">
+          <span class="footer-social-label">Redes Sociais Oficiais</span>
+          <div class="footer-social-icons">
+            <a href="#" class="social-icon-btn" data-social="Instagram" title="Instagram Oficial — GCM Valparaíso" aria-label="Instagram Oficial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" data-social="Facebook" title="Facebook Oficial — GCM Valparaíso" aria-label="Facebook Oficial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" data-social="YouTube" title="YouTube Oficial — GCM Valparaíso" aria-label="YouTube Oficial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" data-social="WhatsApp" title="Canal WhatsApp — GCM Valparaíso" aria-label="Canal WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
         <div class="footer-links">
           <button data-nav="inicio">Início</button>
           <button data-nav="noticias">Notícias</button>
           <button data-nav="planejamento" data-subtab="estrategico">Plano Estratégico</button>
           <button data-nav="ouvidoria" data-ouvtab="registrar">Ouvidoria</button>
           <button data-nav="ouvidoria" data-ouvtab="acompanhar">Acompanhar Protocolo</button>
-          <button id="btnFooterIntranet">Portal do Servidor</button>
+          <button id="btnFooterIntranet">Intranet</button>
         </div>
       </div>
     </footer>
@@ -782,7 +785,7 @@
       <div class="intranet-card">
         <div class="intranet-logo-wrap">
           <img src="./logo.png" alt="Brasão GCM Valparaíso" />
-          <h2>Portal do Servidor</h2>
+          <h2>Intranet</h2>
           <p>Informe sua matrícula funcional e senha para acessar a Intranet</p>
         </div>
 
@@ -832,7 +835,7 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <script src="./intranet-bridge.js?v=6"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./intranet-bridge.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

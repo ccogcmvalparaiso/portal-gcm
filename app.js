@@ -49,7 +49,7 @@
     { titulo: 'Julgamento de Contas pelo Legislativo', cat: 'Planejamento e Contas', view: 'planejamento', subtab: 'julgamento', keys: 'julgamento contas legislativo camara tcm' },
     { titulo: 'Referências Normativas', cat: 'Outras Informações', view: 'outras', keys: 'referencias normativas constituicao susp lai' },
     { titulo: 'Glossário e Termos Técnicos', cat: 'Outras Informações', view: 'outras', keys: 'glossario termos tecnicos dicionario siglas corregedoria' },
-    { titulo: 'Portal do Servidor — Intranet', cat: 'Intranet', action: 'intranet', keys: 'intranet login servidor guarda matricula senha' }
+    { titulo: 'Intranet — Acesso do Servidor', cat: 'Intranet', action: 'intranet', keys: 'intranet login servidor guarda matricula senha' }
   ];
 
   function escapeHtml(str) {
@@ -874,7 +874,20 @@
     window.portalAPI.carregarDados().then((d) => {
       if (d && d.versaoSchema) {
         cmsData = Object.assign(cmsData, d);
-        renderConteudoCMS();
+      
+  // Redes Sociais Oficiais no Rodapé
+  document.querySelectorAll('.social-icon-btn').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') {
+        e.preventDefault();
+        const rede = link.getAttribute('data-social') || 'Rede Social';
+        showToast('Perfil oficial do ' + rede + ' da GCM Valparaíso em vinculação.');
+      }
+    });
+  });
+
+  renderConteudoCMS();
       }
     }).catch(() => {});
   }
