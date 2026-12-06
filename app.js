@@ -68,7 +68,7 @@
   // ==========================================================================
   // ACESSIBILIDADE (ALTO CONTRASTE + TAMANHO DA FONTE)
   // ==========================================================================
-  document.getElementById('btnContrast').addEventListener('click', () => {
+  document.getElementById('btnContrast') && document.getElementById('btnContrast').addEventListener('click', () => {
     document.body.classList.toggle('high-contrast');
   });
 
@@ -76,17 +76,17 @@
     document.documentElement.style.setProperty('--font-scale', String(fontScale));
   }
 
-  document.getElementById('btnFontInc').addEventListener('click', () => {
+  document.getElementById('btnFontInc') && document.getElementById('btnFontInc').addEventListener('click', () => {
     fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
     aplicarEscalaFonte();
   });
 
-  document.getElementById('btnFontDec').addEventListener('click', () => {
+  document.getElementById('btnFontDec') && document.getElementById('btnFontDec').addEventListener('click', () => {
     fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
     aplicarEscalaFonte();
   });
 
-  document.getElementById('btnFontReset').addEventListener('click', () => {
+  document.getElementById('btnFontReset') && document.getElementById('btnFontReset').addEventListener('click', () => {
     fontScale = 1;
     aplicarEscalaFonte();
   });
@@ -781,7 +781,7 @@
 
   document.getElementById('btnOpenIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnSideIntranet').addEventListener('click', openIntranet);
-  document.getElementById('btnQuickIntranet').addEventListener('click', openIntranet);
+  const btnQuickInt = document.getElementById('btnQuickIntranet'); if (btnQuickInt) btnQuickInt.addEventListener('click', openIntranet);
   document.getElementById('btnMegaIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnFooterIntranet').addEventListener('click', openIntranet);
   document.getElementById('btnCloseIntranet').addEventListener('click', closeIntranet);

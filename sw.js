@@ -1,11 +1,11 @@
-const CACHE_NAME = 'gcm-valparaiso-portal-v3';
+const CACHE_NAME = 'gcm-valparaiso-portal-v4';
 const ARQUIVOS = [
   './',
   './index.html',
-  './styles.css',
-  './intranet-bridge.js',
-  './app.js',
-  './manifest.json',
+  './styles.css?v=4',
+  './intranet-bridge.js?v=4',
+  './app.js?v=4',
+  './manifest.json?v=4',
   './logo.png',
   './icon.png',
   './icon-192.png',
@@ -26,7 +26,7 @@ self.addEventListener('install', (ev) => {
 self.addEventListener('activate', (ev) => {
   ev.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k.startsWith('gcm-valparaiso-portal-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (ev) => {
   if (url.origin !== self.location.origin) return;
 
   ev.respondWith(
-    fetch(ev.request)
+    fetch(ev.request, { cache: 'no-store' })
       .then((res) => {
         if (res && res.status === 200) {
           const copia = res.clone();

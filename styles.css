@@ -534,7 +534,7 @@ button {
    ========================================================================== */
 .megamenu-overlay {
   position: fixed;
-  top: calc(var(--topbar-h) + 31px);
+  top: var(--topbar-h);
   left: 0;
   right: 0;
   bottom: 0;
@@ -553,7 +553,7 @@ button {
   border-bottom: 3px solid var(--pref-dourado);
   padding: 32px 40px 36px;
   box-shadow: var(--sombra-lg);
-  max-height: calc(100vh - var(--topbar-h) - 31px);
+  max-height: calc(100vh - var(--topbar-h));
   overflow-y: auto;
   position: relative;
 }
@@ -1785,4 +1785,23 @@ button {
   .megamenu-grid, .form-grid { grid-template-columns: 1fr; }
   .brand-mini-text span { display: none; }
   .article-content { padding: 20px 18px 26px; }
+}
+
+
+/* Carrossel em largura total na página inicial (v4.0) */
+.home-portal-hero.single-col {
+  display: block;
+  margin-bottom: 28px;
+}
+
+.home-portal-hero.single-col .news-carousel,
+.home-portal-hero.single-col .carousel-track {
+  min-height: 400px;
+}
+
+@media (max-width: 720px) {
+  .home-portal-hero.single-col .news-carousel,
+  .home-portal-hero.single-col .carousel-track {
+    min-height: 340px;
+  }
 }
